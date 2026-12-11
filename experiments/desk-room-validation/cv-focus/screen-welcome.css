@@ -1,0 +1,18 @@
+/* Static Figma frame 869 × 246, scaled uniformly inside the physical CRT. */
+#screen[data-welcome-state=playing]>:not(.screen-welcome){visibility:hidden;pointer-events:none}
+#screen[data-welcome-state=playing]::after{z-index:5}
+.screen-welcome{position:absolute;inset:0;z-index:4;overflow:hidden;background:var(--desk-screen-paper);color:#0a0a0a;cursor:pointer;isolation:isolate}
+.screen-welcome:focus-visible{outline:2px solid var(--desk-screen-muted);outline-offset:-4px}
+.welcome-design-frame{position:absolute;left:50%;top:50%;width:869px;height:246px;transform:translate(-50%,-50%) scale(var(--welcome-scale,0));transform-origin:50% 50%}
+.welcome-hello-sequence{position:absolute;left:0;top:58px;width:1248px;height:134px;opacity:0}
+.welcome-design-frame .welcome-text{position:absolute;left:0;top:58px;width:1248px;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:104px;font-weight:400;font-style:normal;line-height:1.25;letter-spacing:-4.16px;white-space:nowrap;color:#0a0a0a}
+.welcome-hello-sequence .welcome-text{top:0}
+.welcome-character{display:inline-block;opacity:0;transform:translateY(4px);transform-origin:50% 50%}
+.is-running .welcome-character{animation:var(--welcome-character-motion)}
+/* Verbatim Figma frame-opacity snippet; iteration count changed to one by request. */
+.is-running .welcome-hello-sequence{animation:kf_3521_89_opacity_0 8s linear 1 forwards}
+@keyframes kf_3521_89_opacity_0{0%{animation-timing-function:step-end;opacity:1}25.917%{opacity:0}100%{opacity:0}}
+@keyframes welcome-character-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-character-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(4px)}}
+.screen-welcome.is-paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.screen-welcome{display:none}}

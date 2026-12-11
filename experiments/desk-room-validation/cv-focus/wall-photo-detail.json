@@ -1,0 +1,6 @@
+{
+  "renderSize": [5760, 3240],
+  "atlasSize": [1200, 1800],
+  "feather": 50,
+  "regions": [{ "crop": [1140, 78, 2340, 978], "tile": [0, 0], "focusTile": [0, 900] }]
+}

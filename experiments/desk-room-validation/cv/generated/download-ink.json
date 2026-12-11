@@ -1,0 +1,37 @@
+{
+  "method": "Blender paper material, alternate inverted artwork, real UV coverage with matching camera/DOF",
+  "home": {
+    "variants": {
+      "noon": "cv-download-hover-noon.png",
+      "night-on": "cv-download-hover-night-on.png",
+      "night-off": "cv-download-hover-night-off.png"
+    },
+    "rect": [
+      0.8125,
+      0.5209876543209877,
+      0.06041666666666667,
+      0.06666666666666667
+    ],
+    "textureRect": [
+      0.8125,
+      0.4123456790123457,
+      0.06041666666666667,
+      0.06666666666666667
+    ]
+  },
+  "reading": {
+    "file": "cv-download-hover-reading.png",
+    "rect": [
+      0.58359375,
+      0.7703125,
+      0.1703125,
+      0.08359375
+    ],
+    "textureRect": [
+      0.58359375,
+      0.14609375,
+      0.1703125,
+      0.08359375
+    ]
+  }
+}
