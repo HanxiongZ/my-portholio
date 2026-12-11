@@ -32,3 +32,8 @@ npm run dev       # http://localhost:3000/  (desk at /, project pages at /portfo
 npm run build     # -> build/ (React app in build/portfolio, everything in public/ at the root)
 npm run preview   # serves build/ with the same redirects, rewrites and headers as vercel.json
 ```
+
+## 3D desk source
+
+Run `npm ci` and `npm run dev:desk` to build the desk and preview it at http://127.0.0.1:4175/.
+See [3D desk source and build workflow](experiments/desk-room-validation/README.md).

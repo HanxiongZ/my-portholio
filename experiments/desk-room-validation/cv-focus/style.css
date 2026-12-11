@@ -1,0 +1,242 @@
+.cv-camera-layer{position:absolute;inset:0;overflow:hidden;z-index:1;display:none;pointer-events:none;background:transparent}
+.cv-active .cv-camera-layer,.cv-camera-layer.is-preparing{display:block}
+.cv-camera-video,.cv-reading-image{position:absolute;left:0;top:0;display:block;width:100%;margin:0;opacity:0;pointer-events:none}
+.cv-camera-video{height:100%;object-fit:fill;z-index:1;visibility:hidden}
+.is-preparing .cv-camera-video:first-of-type,.show-in .cv-camera-video:first-of-type,.show-out .cv-camera-video:last-of-type{visibility:visible}
+.cv-reading-image{height:auto;max-width:none;z-index:2;transform-origin:0 0}
+.cv-reading-scroll{position:absolute;inset:0;z-index:5;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;scroll-behavior:auto;isolation:isolate;contain:layout paint;outline:none}
+.cv-reading-scroll[hidden]{display:none}
+.cv-reading-scroll::-webkit-scrollbar{display:none}
+.cv-scroll-content{position:relative;width:100%;overflow:hidden}
+.cv-scroll-content>.cv-reading-image{opacity:1;transform:none}
+.cv-printed-ink-layer{position:absolute;inset:0 0 auto;z-index:3;pointer-events:none;opacity:0;transition:opacity 180ms ease-out}
+.cv-printed-ink-layer.is-visible{opacity:1}
+.cv-printed-ink-layer>img{position:absolute;display:block}
+.cv-active #stage .screen,.cv-active #stage .console-screen{visibility:visible!important;pointer-events:none!important;transform-origin:0 0}
+.cv-active #stage .hotspot,.cv-active:not(.card-cinematic) #stage [data-surface=contact],.cv-active #stage .cv-offscreen,.card-cinematic #stage .resume-paper{visibility:hidden!important;pointer-events:none!important}
+[data-scene-version="current"] #stage #screen:not(.cv-offscreen){visibility:visible!important}
+.cv-active #stage .physical-surface{z-index:4}
+.cv-active #stage[data-zooming=true] .resume-paper{pointer-events:none}
+.cv-active #stage .resume-paper.cv-offscreen{visibility:hidden!important}
+.cv-active:not(.card-cinematic) #stage .resume-paper:not(.cv-offscreen),.card-cinematic #stage .business-card:not(.cv-offscreen){visibility:visible!important}
+.card-cinematic #stage[data-zooming=true] .business-card{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.cv-reading-image,.cv-printed-ink-layer{transition:none}}
+
+.work-hotspot:has(+ .work-outline) {
+  clip-path: inset(.7% 1.7% 5.1% 1.7% round 9px);
+}
+.work-outline, .work-hotspot:has(+ .work-outline) {
+  transform: var(--work-outline-offset, none);
+}
+.work-outline, .printer-outline, .desk-object-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.work-outline-light {
+  stroke: url(#work-case-light);
+  stroke-width: 3.5px;
+  filter: blur(1.15px);
+}
+.printer-outline,
+[data-scene-version="current"] .resume-hotspot {
+  transform: var(--printer-outline-offset, none);
+}
+.printer-outline-light {
+  stroke: rgb(250 245 232 / 52%);
+  stroke-width: 3.5px;
+  filter: blur(1.15px);
+}
+.work-outline-focus {
+  stroke: #675b43;
+  stroke-width: 2.8px;
+  opacity: 0;
+}
+.work-hotspot:focus-visible + .work-outline,
+.resume-hotspot:focus-visible + .printer-outline {
+  opacity: 1;
+  transition-duration: 110ms;
+}
+.work-hotspot:focus-visible + .work-outline .work-outline-focus,
+.resume-hotspot:focus-visible + .printer-outline .work-outline-focus { opacity: 1; }
+@media (any-hover: hover) {
+  body:not([data-scene-version="current"]) .work-hotspot:hover + .work-outline,
+  body:not([data-scene-version="current"]) .resume-hotspot:hover + .printer-outline {
+    opacity: 1;
+    transition-duration: 110ms;
+  }
+}
+@media (forced-colors: active) {
+  .work-outline, .printer-outline, .desk-object-outline { forced-color-adjust: none; }
+  .work-outline-focus { stroke: Highlight; }
+}
+#stage.is-focused :is(.work-outline, .printer-outline),
+#stage[data-zooming="true"] :is(.work-outline, .printer-outline),
+body[data-reading] :is(.work-outline, .printer-outline),
+.portfolio-active :is(.work-outline, .printer-outline),
+.cv-active :is(.work-outline, .printer-outline) {
+  opacity: 0;
+  transition: none;
+}
+
+/* Only the connected objects participate in the current desk trial. */
+[data-scene-version="current"] .viewport {
+  overflow: clip;
+}
+[data-scene-version="current"] .hotspot:not(.work-hotspot, .resume-hotspot, .lamp-hotspot, .contact-hotspot, .floppy-hotspot, .experience-object-hotspot),
+[data-scene-version="current"]:not([data-reading]) :is(.resume-paper, .business-card) .surface-cover {
+  display: none;
+}
+[data-scene-version="current"]:not([data-reading]) #stage > :is(.resume-paper, .business-card) {
+  pointer-events: none;
+}
+[data-scene-version="current"] .resume-paper {
+  width: 595px;
+  height: 842px;
+}
+[data-scene-version="current"] .business-card { width:500px; height:290px; }
+[data-scene-version="current"] .business-card .card-linkedin {
+  left:8px; top:6px; width:170px; height:48px; padding:0; border:0;
+}
+[data-scene-version="current"] .business-card .card-phone {
+  left:399px; top:117px; width:95px; height:14px; padding:0; border:0;
+}
+[data-scene-version="current"] .business-card .card-copy {
+  left:333px; top:130px; right:auto; width:161px; height:14px; padding:0; border:0;
+}
+[data-scene-version="current"] .business-card .surface-content :is(a,button) { cursor:pointer; }
+[data-scene-version="current"] .resume-links .paper-download {
+  /* Transparent hit area over the button printed in the shaded paper ink. */
+  left: 70.588235%;
+  top: 92.042755%;
+  width: 23.361345%;
+  height: 4.869359%;
+  right: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  background: transparent;
+  outline: none;
+}
+[data-scene-version="current"] .resume-links .paper-download::before { content: none; }
+[data-scene-version="current"] .resume-links .paper-download:focus-visible {
+  /* Keyboard focus uses the same rendered-ink response as pointer hover. */
+  outline: none !important;
+}
+
+[data-scene-version="current"] :is(.lamp-hotspot,.contact-hotspot,.floppy-hotspot, .experience-object-hotspot),
+.desk-object-outline { transform: var(--object-offset, none); }
+[data-scene-version="current"] .lamp-hotspot {
+  clip-path: polygon(16% 0, 39% 0, 100% 25%, 100% 37%, 57% 38%, 57% 76%, 88% 76%, 100% 95%, 0 100%, 0 84%, 27% 80%, 27% 17%, 11% 11%);
+}
+[data-scene-version="current"] .contact-hotspot { clip-path: polygon(5% 0, 90% 0, 100% 94%, 5% 100%, 0 83%); }
+.floppy-hotspot { clip-path: inset(0 0 28% 0 round 3px); }
+[data-disk="archive"] .floppy-hotspot { clip-path: inset(23% 0 0 0 round 3px); }
+[data-disk="selected"] .disk-archive-state,
+[data-disk="archive"] .disk-selected-state { display:none; }
+.desk-object-outline .printer-outline-light {
+  stroke:rgb(250 245 232 / 34%);
+  stroke-width:2.5px;
+  filter:blur(1.35px);
+}
+.night-ui .desk-object-outline .printer-outline-light { stroke-opacity:.68; }
+.hotspot:focus-visible + .desk-object-outline,
+.hotspot:focus-visible + .desk-object-outline .work-outline-focus { opacity:1; }
+@media (any-hover:hover) {
+  body:not([data-scene-version="current"]) .hotspot:hover + .desk-object-outline { opacity:1; }
+}
+#stage.is-focused .desk-object-outline,
+#stage[data-zooming="true"] .desk-object-outline,
+body[data-reading] .desk-object-outline,
+.cv-active .desk-object-outline,
+.portfolio-active .desk-object-outline { opacity:0; }
+#stage[data-disk-swapping] :is(.hotspot,.screen,.physical-surface) { pointer-events:none; }
+#stage[data-disk-swapping] .screen { user-select:none; }
+#stage[data-disk-swapping] .floppy-hotspot + .desk-object-outline { opacity:.5; }
+#stage:has(.disk-swap-video.is-playing) .floppy-hotspot + .desk-object-outline { opacity:0; }
+.disk-swap-video {
+  /* Shared framing for the swap crop at each render resolution. */
+  position:absolute;left:14.583333%;top:40.740741%;width:53.125%;height:54.629630%;z-index:1;
+  pointer-events:none;visibility:hidden;opacity:0;object-fit:fill;
+  mask-image:linear-gradient(90deg,transparent,black 7%,black 91%,transparent),
+             linear-gradient(180deg,transparent,black 9%,black 91%,transparent);
+  mask-composite:intersect;
+}
+#stage[data-disk-swapping] .disk-swap-video { visibility:visible; }
+.disk-swap-video.is-playing { opacity:1; }
+[data-scene-version="current"][data-reading="contact"] .business-card .surface-content :is(a,button):hover {
+  background:transparent !important;
+}
+
+
+[data-scene-version="current"] .experience-object-hotspot {
+  z-index:4;transform:var(--object-offset,none);
+}
+.object-description {
+  position:fixed;left:59%;top:50%;transform:translateY(-50%);
+  width:min(350px,30vw);padding:26px 28px;z-index:8;
+  border:1px solid rgb(255 255 255 / 35%);border-radius:12px;
+  background:rgb(249 248 241 / 91%);box-shadow:0 12px 50px rgb(36 32 24 / 8%);
+  backdrop-filter:blur(12px);color:#343831;
+  animation:object-description-in 650ms ease both;
+}
+.object-description[hidden]{display:none}
+.object-description-meta{font-size:10px;letter-spacing:.12em;line-height:1.5;opacity:.55;margin:0 0 14px}
+.object-description h2{font-weight:400;font-size:26px;line-height:1.15;letter-spacing:-.035em;margin:0 0 16px}
+.object-description-copy{font-size:14px;line-height:1.7;margin:0}
+body[data-object-focus] .physical-surface{visibility:hidden!important}
+@keyframes object-description-in{
+  from{opacity:0;translate:0 6px}
+  to{opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){.object-description{animation:none}}
+
+/* Optical focus stays interactive as the camera approaches or returns. */
+[data-optical-navigation] #stage :is(.hotspot,.screen,.console-screen,.physical-surface) {
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+[data-optical-navigation] #stage .desk-object-outline { opacity:0; }
+[data-optical-navigation] #stage .hotspot:focus-visible { outline:none; }
+[data-optical-navigation] #reading-controls { display:none; }
+.work-outline,.printer-outline,.desk-object-outline { transform-origin:0 0; }
+.object-description {
+  padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;backdrop-filter:none;isolation:isolate;
+  pointer-events:none;color:#30342f;
+}
+.object-description::before {
+  content:"";position:absolute;inset:-65px -70px;z-index:-1;
+  background:rgb(247 245 237 / 62%);backdrop-filter:blur(22px);
+  mask-image:radial-gradient(ellipse at center,black 25%,transparent 72%);
+  pointer-events:none;
+}
+.object-description :is(h2,p) { pointer-events:auto; }
+.night-ui .object-description { color:#f5f1e5; }
+.night-ui .object-description::before { background:rgb(24 29 34 / 65%); }
+
+[data-scene-version="current"] #stage.is-focused > .experience-object-hotspot {
+  visibility:visible;
+}
+[data-scene-version="current"] #back { display:none!important; }
+
+[data-scene-version="current"]:not(.debug-mode) .desk-discovery-marker {
+  display:block;opacity:0;pointer-events:none;transform:none;transition:opacity 220ms ease-out;
+}
+[data-scene-version="current"]:not(.debug-mode)[data-desk-hints]:not(.portfolio-active,.cv-active,[data-reading])
+#stage:not(.is-focused,[data-zooming=true],[data-disk-swapping],[data-light-switching])
+.hotspot:not(:disabled,[inert]) > .desk-discovery-marker { opacity:.8; }
+.work-hotspot > .desk-discovery-marker { top:6.6%;left:calc(50% - 3.5px); }
+.resume-hotspot > .desk-discovery-marker { top:36%;left:42%; }
+.floppy-hotspot > .desk-discovery-marker { top:39%;left:calc(50% - 3.5px); }
+[data-disk="archive"] .floppy-hotspot > .desk-discovery-marker { top:57%; }

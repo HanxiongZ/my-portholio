@@ -1,0 +1,226 @@
+{
+  "source": {
+    "fileKey": "UHdRPpoWDI7cT8uJgulDaa",
+    "nodeId": "3514:237",
+    "url": "https://www.figma.com/design/UHdRPpoWDI7cT8uJgulDaa/Portfolio?node-id=3514-237"
+  },
+  "design": {
+    "width": 869,
+    "height": 246,
+    "textTop": 58,
+    "textWidth": 1248,
+    "fontFamily": "Helvetica Neue",
+    "fontSize": 104,
+    "lineHeight": 1.25,
+    "letterSpacing": -4.16,
+    "background": "#ffffff",
+    "foreground": "#0a0a0a"
+  },
+  "playback": {
+    "mode": "once",
+    "reason": "User explicitly chose one playback followed by the existing work menu; original Figma cohort loops."
+  },
+  "nodes": [
+    {
+      "nodeId": "3521:89",
+      "nodeName": "Hello / character sequence",
+      "nodeType": "FRAME",
+      "codeSnippets": {
+        "css": "animation: kf_3521_89_opacity_0 8s linear; animation-iteration-count: infinite; @keyframes kf_3521_89_opacity_0 { 0% { animation-timing-function: step-end; opacity: 1; } 25.917% { opacity: 0; } 100% { opacity: 0; } }"
+      }
+    },
+    {
+      "nodeId": "3514:475",
+      "nodeName": "Hello",
+      "nodeType": "TEXT",
+      "timelineDurationMs": 8000,
+      "transformOrigin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motionSummary": null,
+      "codeSnippets": {},
+      "textAnimations": [
+        {
+          "grouping": "CHARACTER_NO_WHITESPACE",
+          "order": "LEFT_RIGHT",
+          "clipContent": false,
+          "transformOriginMode": "MATCH",
+          "transformOrigin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "groupCount": 5,
+          "animationDirection": "in",
+          "derivedTimingInfo": {
+            "startMs": 200,
+            "delayMs": 200.00000298023224,
+            "presetDurationMs": 550.000011920929,
+            "groupDurationMs": 256.667,
+            "staggerStepMs": 73.333251953125
+          },
+          "easing": {
+            "type": "BEZIER",
+            "value": {
+              "x1": 0.33000001311302185,
+              "y1": 0,
+              "x2": 0.25,
+              "y2": 1
+            }
+          },
+          "styles": [
+            {
+              "type": "position",
+              "settings": {
+                "direction": {
+                  "value": "bottom"
+                },
+                "distance": {
+                  "value": 4,
+                  "unit": "px"
+                }
+              }
+            },
+            {
+              "type": "opacity",
+              "settings": {
+                "amount": {
+                  "value": 0,
+                  "unit": "%"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "grouping": "CHARACTER_NO_WHITESPACE",
+          "order": "RIGHT_LEFT",
+          "clipContent": false,
+          "transformOriginMode": "MATCH",
+          "transformOrigin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "groupCount": 5,
+          "animationDirection": "out",
+          "derivedTimingInfo": {
+            "startMs": 1523.332,
+            "delayMs": 1523.3319997787476,
+            "presetDurationMs": 550.000011920929,
+            "groupDurationMs": 256.667,
+            "staggerStepMs": 73.333251953125
+          },
+          "easing": {
+            "type": "BEZIER",
+            "value": {
+              "x1": 0.33000001311302185,
+              "y1": 0,
+              "x2": 0.25,
+              "y2": 1
+            }
+          },
+          "styles": [
+            {
+              "type": "position",
+              "settings": {
+                "direction": {
+                  "value": "bottom"
+                },
+                "distance": {
+                  "value": 4,
+                  "unit": "px"
+                }
+              }
+            },
+            {
+              "type": "opacity",
+              "settings": {
+                "amount": {
+                  "value": 0,
+                  "unit": "%"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "3510:303",
+      "nodeName": "I'm Hanxiong Zhang",
+      "nodeType": "TEXT",
+      "timelineDurationMs": 8000,
+      "transformOrigin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motionSummary": null,
+      "codeSnippets": {},
+      "textAnimations": [
+        {
+          "grouping": "CHARACTER_NO_WHITESPACE",
+          "order": "LEFT_RIGHT",
+          "clipContent": false,
+          "transformOriginMode": "MATCH",
+          "transformOrigin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "groupCount": 16,
+          "animationDirection": "in",
+          "derivedTimingInfo": {
+            "startMs": 2073.332,
+            "delayMs": 2073.3320713043213,
+            "presetDurationMs": 1500,
+            "groupDurationMs": 150,
+            "staggerStepMs": 90
+          },
+          "easing": {
+            "type": "BEZIER",
+            "value": {
+              "x1": 0.33000001311302185,
+              "y1": 0,
+              "x2": 0.25,
+              "y2": 1
+            }
+          },
+          "styles": [
+            {
+              "type": "position",
+              "settings": {
+                "direction": {
+                  "value": "bottom"
+                },
+                "distance": {
+                  "value": 4,
+                  "unit": "px"
+                }
+              }
+            },
+            {
+              "type": "opacity",
+              "settings": {
+                "amount": {
+                  "value": 0,
+                  "unit": "%"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timelineCohorts": [
+    {
+      "rootNodeId": "3510:301",
+      "durationMs": 8000,
+      "loopMode": "loop",
+      "memberNodeIds": [
+        "3521:89",
+        "3514:475",
+        "3510:303"
+      ]
+    }
+  ]
+}
