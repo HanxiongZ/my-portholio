@@ -1,29 +1,59 @@
 
-  import { defineConfig, loadEnv } from 'vite';
+  import { defineConfig, loadEnv, type Plugin } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
+  import fs from 'fs';
+
+  // The site root is the 3D desk (public/current-desk, served at "/" through a
+  // rewrite in vercel.json). This React app only renders the project pages and
+  // lives under /portfolio/. Everything in public/ is copied to the build root.
+  const outRoot = path.resolve(__dirname, 'build');
+  function sitePublic(): Plugin {
+    return {
+      name: 'site-public',
+      apply: 'build',
+      buildStart() {
+        fs.rmSync(outRoot, { recursive: true, force: true });
+      },
+      closeBundle() {
+        fs.cpSync(path.resolve(__dirname, 'public'), outRoot, { recursive: true });
+      },
+    };
+  }
+  // Dev: serve public/ at the root too, and the desk at "/", like production.
+  function devDesk(): Plugin {
+    return {
+      name: 'dev-desk',
+      apply: 'serve',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const url = new URL(req.url || '/', 'http://localhost');
+          if (url.pathname.startsWith('/portfolio') || url.pathname.startsWith('/@') || url.pathname.startsWith('/src/') || url.pathname.startsWith('/node_modules/')) return next();
+          const rel = url.pathname === '/' ? 'current-desk/index.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '');
+          let file = path.resolve(__dirname, 'public', rel);
+          if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+          if (!file.startsWith(path.resolve(__dirname, 'public')) || !fs.existsSync(file)) return next();
+          const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
+          res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+          fs.createReadStream(file).pipe(res);
+        });
+      },
+    };
+  }
 
   export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react()],
+    base: '/portfolio/',
+    publicDir: false,
+    plugins: [react(), sitePublic(), devDesk()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
-        'vaul@1.1.2': 'vaul',
-        'sonner@2.0.3': 'sonner',
-        'recharts@2.15.2': 'recharts',
-        'react-resizable-panels@2.1.7': 'react-resizable-panels',
-        'react-hook-form@7.55.0': 'react-hook-form',
-        'react-day-picker@8.10.1': 'react-day-picker',
-        'next-themes@0.4.6': 'next-themes',
-        'lucide-react@0.487.0': 'lucide-react',
-        'input-otp@1.4.2': 'input-otp',
         'figma:asset/9b5361a5bb51f315ff390d2a3a392efc986f156f.png': path.resolve(__dirname, './src/assets/9b5361a5bb51f315ff390d2a3a392efc986f156f.png'),
         'figma:asset/667dd29c6938bb7bf6fc70283db47ce7fe648940.png': path.resolve(__dirname, './src/assets/667dd29c6938bb7bf6fc70283db47ce7fe648940.png'),
         'figma:asset/50fe6443ca11a0c1a8a16fd06fffcd8f48e20844.png': path.resolve(__dirname, './src/assets/50fe6443ca11a0c1a8a16fd06fffcd8f48e20844.png'),
         'figma:asset/4ead9f2c0d38f2409fbfa5938ab918c3abfd6ecf.png': path.resolve(__dirname, './src/assets/4ead9f2c0d38f2409fbfa5938ab918c3abfd6ecf.png'),
-        'figma:asset/48475c04b4dc4f7672591e38d16075f857e522a3.png': path.resolve(__dirname, './src/assets/48475c04b4dc4f7672591e38d16075f857e522a3.png'),
         'figma:asset/Driver1.png': path.resolve(__dirname, './src/assets/Driver1.png'),
         'figma:asset/Mechanic1.png': path.resolve(__dirname, './src/assets/Mechanic1.png'),
         'figma:asset/Mechanic2.png': path.resolve(__dirname, './src/assets/Mechanic2.png'),
@@ -39,47 +69,17 @@
         'figma:asset/coact_home.png': path.resolve(__dirname, './src/assets/coact_home.png'),
         'figma:asset/coact_dashboard.png': path.resolve(__dirname, './src/assets/coact_dashboard.png'),
         'figma:asset/coact_smartai.png': path.resolve(__dirname, './src/assets/coact_smartai.png'),
-        'figma:asset/imgillustration1.png': path.resolve(__dirname, './src/assets/imgillustration1.png'),
         'figma:asset/149fafe8475e730ee9ea4e600054b26cbf00bbb3.png': path.resolve(__dirname, './src/assets/149fafe8475e730ee9ea4e600054b26cbf00bbb3.png'),
-        'embla-carousel-react@8.6.0': 'embla-carousel-react',
-        'cmdk@1.1.1': 'cmdk',
-        'class-variance-authority@0.7.1': 'class-variance-authority',
-        '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
-        '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
-        '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
-        '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
-        '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
-        '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
-        '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
-        '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
-        '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
-        '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
-        '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
-        '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
-        '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
-        '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
-        '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
-        '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
-        '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
-        '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
-        '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
-        '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
-        '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
-        '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
-        '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
-        '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
-        '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
-        '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
         '@': path.resolve(__dirname, './src'),
       },
     },
     build: {
       target: 'esnext',
-      outDir: 'build',
+      outDir: 'build/portfolio',
     },
     server: {
       port: 3000,
-      open: true,
+      open: '/',
       proxy: {
         '/api/openai': {
           target: 'https://api.openai.com/v1',

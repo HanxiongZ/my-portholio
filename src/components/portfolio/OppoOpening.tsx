@@ -25,14 +25,12 @@ function OpeningPanel({ creative = false, shaderPath }: { creative?: boolean; sh
 }
 
 export function OppoOpening({ artworkOnly = false }: { artworkOnly?: boolean } = {}) {
-  // Keep the previous artwork available for direct visual comparison.
-  const previous = new URLSearchParams(window.location.search).get('backdrop') === 'previous';
-  const directory = `/coloros-fluid/${previous ? 'blue-teal' : 'mesh-grain'}`;
+  const directory = '/coloros-fluid/mesh-grain';
   const shaderPath = `${directory}/fluid.frag`;
   const backdropStyle = {
     '--oa-backdrop': `url('${directory}/fluid-python.png')`,
-    '--oa-backdrop-left': `url('${directory}/${previous ? 'fluid-left-blue' : 'fluid-left-cyan'}.png')`,
-    '--oa-backdrop-right': `url('${directory}/${previous ? 'fluid-right-cyan' : 'fluid-right-violet'}.png')`,
+    '--oa-backdrop-left': `url('${directory}/fluid-left-cyan.png')`,
+    '--oa-backdrop-right': `url('${directory}/fluid-right-violet.png')`,
   } as React.CSSProperties;
   return <div className="oa-redesigned-opening" style={backdropStyle}>
     {!artworkOnly && <header className="oa-new-heading">

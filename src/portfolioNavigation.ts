@@ -10,3 +10,14 @@ export const deskCaseFrame = typeof window !== "undefined" && window.parent !== 
 export function closeDeskCase() {
   if (deskCaseFrame) window.parent.postMessage({ type: "desk:case-close" }, location.origin);
 }
+
+// Inside the desk's project window, keyboard focus sits in this frame, so the desk never sees
+// Escape: close the window from here, unless a dialog of the page itself is open.
+if (deskCaseFrame) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.repeat || event.defaultPrevented
+      || document.querySelector('dialog[open],[role="dialog"][data-state="open"]')) return;
+    event.preventDefault();
+    closeDeskCase();
+  });
+}

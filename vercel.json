@@ -1,22 +1,85 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "rewrites": [
+  "redirects": [
     {
       "source": "/current-desk",
-      "destination": "/current-desk/index.html"
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/current-desk/index.html",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/portfolio",
-      "destination": "/portfolio/index.html"
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/portfolio/project/:path*",
-      "destination": "/portfolio/index.html"
+      "source": "/haptics-test",
+      "destination": "/",
+      "permanent": true
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/(portfolio/)?project/(co-act-original|co-act-nordic|co-act-journal|co-act-case|co-act-editorial|co-act-refined|co-act-studio|co-act-fieldnotes|co-act-fieldnotes-light)",
+      "destination": "/portfolio/project/3",
+      "permanent": true
+    },
+    {
+      "source": "/(portfolio/)?project/volvo-tactile",
+      "destination": "/portfolio/project/2",
+      "permanent": true
+    },
+    {
+      "source": "/(portfolio/)?project/(oppo-audio|oppo-audio-cover)",
+      "destination": "/portfolio/project/5",
+      "permanent": true
+    },
+    {
+      "source": "/project/:id",
+      "destination": "/portfolio/project/:id",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/current-desk/index.html"
+    },
+    {
+      "source": "/portfolio/:path*",
+      "destination": "/portfolio/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/portfolio/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/current-desk/chunks/(chunk|engine)-(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/current-desk/(assets|gallery-assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }

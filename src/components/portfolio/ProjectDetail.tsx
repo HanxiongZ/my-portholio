@@ -83,7 +83,7 @@ export function ProjectDetail() {
   const location = useLocation();
 
   // Extract project ID from params or from the URL path directly (for explicit routes)
-  const projectId = location.pathname === "/project/co-act-original" ? 3 : id
+  const projectId = id
     ? Number(id)
     : Number(location.pathname.split("/").pop());
   const project = allProjects.find((p) => p.id === projectId);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Suspense } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet } from "react-router";
 import { Header } from "./Header";
 import { StarField } from "./StarField";
 import { deskCaseFrame } from "../../portfolioNavigation";
@@ -43,10 +43,6 @@ function isDaytime(lat: number, lng: number): boolean {
 
 export function Layout() {
   const [isDark, setIsDark] = useState(() => !deskCaseFrame || new URLSearchParams(window.location.search).get("theme") === "dark");
-  const location = useLocation();
-
-  // TEMPORARY: hide the StarField on the haptics sandbox page.
-  const hideStarField = location.pathname === "/haptics-test";
 
   // Initialize theme based on Umeå sunrise/sunset
   useEffect(() => {
@@ -58,7 +54,7 @@ export function Layout() {
 
   return (
     <div
-      className={`min-h-screen font-sans selection:bg-pink-500 selection:text-white transition-colors duration-1000 ${location.pathname === "/" ? "portfolio-home-layout" : ""} ${isDark ? "dark" : ""}`}
+      className={`min-h-screen font-sans selection:bg-pink-500 selection:text-white transition-colors duration-1000 ${isDark ? "dark" : ""}`}
     >
       <div
         className={`min-h-screen text-foreground relative transition-colors duration-1000 ${isDark ? "bg-[#0A0F1C]" : "bg-[#F7F9FC]"}`}
@@ -77,7 +73,7 @@ export function Layout() {
             : {}
         }
       >
-        {!deskCaseFrame && !hideStarField && <StarField isDark={isDark} />}
+        {!deskCaseFrame && <StarField isDark={isDark} />}
 
         <div className="relative z-10">
           {!deskCaseFrame && <Header isDark={isDark} setIsDark={setIsDark} />}

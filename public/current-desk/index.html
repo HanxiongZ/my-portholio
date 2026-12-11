@@ -3,10 +3,18 @@
 <head><base href="/current-desk/">
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ded7c9">
-  <meta name="description" content="A small interactive room for Hanxiong Zhang’s interaction design portfolio. Desktop study.">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Hanxiong — Current desk</title>
-  <link rel="preload" as="image" href="./assets/final/noon/selected-paper.webp">
+  <meta name="description" content="Hanxiong Zhang — interaction designer specializing in physical UX, haptics, and human-technology interaction. An interactive desk portfolio.">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <title>Hanxiong Zhang – Portfolio</title>
+  <link rel="preload" as="image" href="./assets/final/noon/selected-paper.webp" fetchpriority="high">
+  <link rel="modulepreload" href="/current-desk/app.js?v=4f497afdcc8f">
+  <link rel="modulepreload" href="/current-desk/chunks/chunk-K7IGSR32.js">
+  <link rel="modulepreload" href="/current-desk/chunks/engine-2NKEIP0Y.js">
+  <link rel="modulepreload" href="/current-desk/chunks/meshopt-decoder.js">
+  <link rel="preload" as="fetch" href="./assets/scene.json" crossorigin>
+  <link rel="preload" as="fetch" href="./assets/desk-room.glb" crossorigin>
+  <link rel="preload" as="fetch" href="./assets/camera-path.json" crossorigin>
+  <link rel="preload" as="fetch" href="./assets/card-camera-path.json" crossorigin>
   <link rel="stylesheet" href="/current-desk/base.css">
 <link rel="stylesheet" href="/current-desk/style.css?v=22cf97140a7c"></head>
 <body data-scene-version="current" data-final-stills="morning noon evening night-on" data-final-motion="morning noon evening night-on" data-sticker-detail="morning noon evening night-on" data-wall-photo-detail="morning noon evening night-on" data-paper-detail="morning noon evening night-on">
@@ -67,6 +75,7 @@
   <dialog id="panel" class="panel" aria-labelledby="panel-title"><div class="panel-sheet"><button class="close-panel" aria-label="关闭">×</button><div id="panel-content"></div></div></dialog>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">请启用 JavaScript 以探索这个空间。<a href="./assets/Hanx_CV_2026.pdf">查看简历</a></div></noscript>
-  <script type="module" src="/current-desk/app.js?v=22cf97140a7c"></script>
+  <script type="module" src="/current-desk/app.js?v=4f497afdcc8f"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ZDYLBLE4LF");(()=>{let done=0;const go=()=>{if(done)return;done=1;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZDYLBLE4LF";document.head.append(s)};addEventListener("desk:ready",()=>(self.requestIdleCallback||setTimeout)(go,{timeout:5000}),{once:true});addEventListener("load",()=>setTimeout(go,10000),{once:true})})();</script>
 </body>
 </html>

@@ -1,1 +1,13 @@
-/*  /index.html  200
+/current-desk              /                      301
+/current-desk/index.html   /                      301
+/portfolio                 /                      302
+/haptics-test              /                      301
+/project/co-act-*          /portfolio/project/3   301
+/portfolio/project/co-act-*  /portfolio/project/3 301
+/project/volvo-tactile     /portfolio/project/2   301
+/portfolio/project/volvo-tactile  /portfolio/project/2  301
+/project/oppo-audio*       /portfolio/project/5   301
+/portfolio/project/oppo-audio*  /portfolio/project/5  301
+/project/*                 /portfolio/project/:splat  301
+/                          /current-desk/index.html  200
+/portfolio/*               /portfolio/index.html  200
