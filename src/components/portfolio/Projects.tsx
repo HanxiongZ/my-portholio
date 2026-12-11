@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PortfolioArrow } from "./PortfolioArrow";
 import { PortfolioTag } from "./PortfolioTag";
+import { projectPath } from "../../portfolioNavigation";
 import {
   getThumbnail,
   getPlaygroundPreview,
@@ -230,8 +231,8 @@ export function Projects() {
         className="container mx-auto px-6 md:px-12 relative z-10"
       >
         {/* --- HEADER --- */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-16">
-          <div className="col-span-2 md:col-span-4 pl-2 md:pl-3 backdrop-blur-sm">
+        <div className="home-projects-heading grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-16">
+          <div className="home-section-label-block col-span-2 md:col-span-4 pl-2 md:pl-3 backdrop-blur-sm">
             <span className="type-section-label inline-block font-mono uppercase text-foreground/40 mb-3">
               Selected Works
             </span>
@@ -240,13 +241,13 @@ export function Projects() {
         </div>
 
         {/* --- PROJECT LIST --- */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 items-start mb-24 min-h-[500px]">
+        <div className="home-projects-grid grid grid-cols-1 md:grid-cols-12 gap-x-6 items-start mb-24 min-h-[500px]">
           {/* LEFT: LIST (Interactive - Inverted Hover) */}
-          <div className="hidden md:flex col-span-1 md:col-span-4 flex-col pt-2 relative z-20 pl-2 md:pl-3 backdrop-blur-sm">
+          <div className="home-project-list hidden md:flex col-span-1 md:col-span-4 flex-col pt-2 relative z-20 pl-2 md:pl-3 backdrop-blur-sm">
             {mainProjects.map((project, index) => (
               <Link
                 key={project.id}
-                to={`/project/${project.id}`}
+                to={projectPath(project.id)}
                 onMouseEnter={() => setActiveId(project.id)}
                 onFocus={() => setActiveId(project.id)}
                 className={`project-list-button ${activeId === project.id ? "is-active" : ""}`}
@@ -337,7 +338,7 @@ export function Projects() {
                   </div>
 
                   {/* Details - Grid Aligned */}
-                  <div className="grid grid-cols-[64fr_36fr] gap-x-6 pt-6 border-t border-foreground/10">
+                  <div className="home-project-details grid grid-cols-[64fr_36fr] gap-x-6 pt-6 border-t border-foreground/10">
                     <div className="col-span-1">
                       <span className="type-eyebrow block font-mono uppercase text-foreground/40 mb-3">
                         Context
@@ -345,7 +346,7 @@ export function Projects() {
                       <p className="type-body-sm text-left hyphens-auto text-foreground/80 mb-6 text-pretty">
                         {activeProject.description}
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="home-project-tags flex flex-wrap gap-2">
                         {activeProject.tags.map((tag, i) => (
                           <PortfolioTag key={i}>
                             {tag}
@@ -365,8 +366,8 @@ export function Projects() {
                       </div>
 
                       <Link
-                        to={`/project/${activeProject.id}`}
-                        className="portfolio-button portfolio-button--up"
+                        to={projectPath(activeProject.id)}
+                        className="home-project-case-action portfolio-button portfolio-button--up"
                       >
                         View Case{" "}
                         <PortfolioArrow direction="up" />
@@ -383,7 +384,7 @@ export function Projects() {
             {mainProjects.map((project, index) => (
               <Link
                 key={project.id}
-                to={`/project/${project.id}`}
+                to={projectPath(project.id)}
                 className={`group block pb-12 backdrop-blur-sm cursor-pointer ${
                   index < mainProjects.length - 1 ? "border-b border-foreground/10" : ""
                 }`}
@@ -398,14 +399,14 @@ export function Projects() {
                   />
                 </div>
                 <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-lg font-bold tracking-wide">
+                  <h3 className="home-project-title text-lg font-bold tracking-wide">
                     {project.title}
                   </h3>
                   <span className="text-xs font-mono uppercase text-foreground/40 tracking-widest">
                     {project.year}
                   </span>
                 </div>
-                <p className="text-sm text-foreground/70 mb-6 leading-relaxed font-light">
+                <p className="home-project-description text-sm text-foreground/70 mb-6 leading-relaxed font-light">
                   {project.description}
                 </p>
                 <span className="portfolio-button portfolio-button--up">
@@ -417,9 +418,9 @@ export function Projects() {
         </div>
 
         {/* --- SIDE PROJECTS (Shorter) --- */}
-        <div>
-          <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-12">
-            <div className="col-span-2 md:col-span-4 pl-2 md:pl-3 backdrop-blur-sm">
+        <div id="playground">
+          <div className="home-playground-heading grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-12">
+            <div className="home-section-label-block col-span-2 md:col-span-4 pl-2 md:pl-3 backdrop-blur-sm">
               <span className="type-section-label inline-block font-mono uppercase text-foreground/40 mb-3">
                 Playground
               </span>
@@ -497,7 +498,7 @@ export function Projects() {
             {sideProjects.map((project, index) => (
               <Link
                 key={project.id}
-                to={`/project/${project.id}`}
+                to={projectPath(project.id)}
                 className="group playground-link portfolio-button portfolio-button--up portfolio-button--wide"
                 onMouseEnter={() => onRowMouseEnter(project.id)}
               >
@@ -528,7 +529,7 @@ export function Projects() {
             {sideProjects.map((project) => (
               <Link
                 key={project.id}
-                to={`/project/${project.id}`}
+                to={projectPath(project.id)}
                 className="group cursor-pointer block"
               >
                 <div className="aspect-[3/2] relative overflow-hidden bg-foreground/5 mb-3 border border-foreground/10">
@@ -539,7 +540,7 @@ export function Projects() {
                     loading="eager"
                   />
                 </div>
-                <h4 className="text-xs font-bold tracking-wider">
+                <h4 className="home-playground-title text-xs font-bold tracking-wider">
                   {project.title}
                 </h4>
                 <span className="text-[10px] font-mono text-foreground/40 tracking-wide">

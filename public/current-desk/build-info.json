@@ -1,6 +1,6 @@
 {
-  "version": "6c4527840934",
-  "localOnly": false,
+  "version": "22cf97140a7c",
+  "localOnly": true,
   "method": "One Cycles scene and camera path; original materials, light and animated focus; low-sample motion blur interiors, sharp still endpoints",
   "assets": [
     {
@@ -156,8 +156,20 @@
       "bytes": 171595
     },
     {
+      "file": "final/morning/selected-paper.webp",
+      "bytes": 484426
+    },
+    {
+      "file": "final/morning/archive-paper.webp",
+      "bytes": 481488
+    },
+    {
       "file": "final/morning/stickers.png",
       "bytes": 316951
+    },
+    {
+      "file": "final/morning/stickers-home.png",
+      "bytes": 81416
     },
     {
       "file": "final/morning/wall-photos.png",
@@ -220,8 +232,20 @@
       "bytes": 137369
     },
     {
+      "file": "final/noon/selected-paper.webp",
+      "bytes": 379308
+    },
+    {
+      "file": "final/noon/archive-paper.webp",
+      "bytes": 378632
+    },
+    {
       "file": "final/noon/stickers.png",
       "bytes": 317517
+    },
+    {
+      "file": "final/noon/stickers-home.png",
+      "bytes": 81219
     },
     {
       "file": "final/noon/wall-photos.png",
@@ -284,8 +308,20 @@
       "bytes": 164771
     },
     {
+      "file": "final/evening/selected-paper.webp",
+      "bytes": 449692
+    },
+    {
+      "file": "final/evening/archive-paper.webp",
+      "bytes": 446910
+    },
+    {
       "file": "final/evening/stickers.png",
       "bytes": 328072
+    },
+    {
+      "file": "final/evening/stickers-home.png",
+      "bytes": 84338
     },
     {
       "file": "final/evening/wall-photos.png",
@@ -348,8 +384,20 @@
       "bytes": 150404
     },
     {
+      "file": "final/night-on/selected-paper.webp",
+      "bytes": 431574
+    },
+    {
+      "file": "final/night-on/archive-paper.webp",
+      "bytes": 428184
+    },
+    {
       "file": "final/night-on/stickers.png",
       "bytes": 321873
+    },
+    {
+      "file": "final/night-on/stickers-home.png",
+      "bytes": 81986
     },
     {
       "file": "final/night-on/wall-photos.png",
@@ -402,6 +450,102 @@
     {
       "file": "final/night-on/ink.json",
       "bytes": 444
+    },
+    {
+      "file": "final/morning/cv-in-60fps.mp4",
+      "bytes": 2176757
+    },
+    {
+      "file": "final/morning/cv-out-60fps.mp4",
+      "bytes": 1437467
+    },
+    {
+      "file": "final/morning/card-in-60fps.mp4",
+      "bytes": 1375124
+    },
+    {
+      "file": "final/morning/card-out-60fps.mp4",
+      "bytes": 1411905
+    },
+    {
+      "file": "final/morning/swap-archive-60fps.mp4",
+      "bytes": 182913
+    },
+    {
+      "file": "final/morning/swap-selected-60fps.mp4",
+      "bytes": 179168
+    },
+    {
+      "file": "final/noon/cv-in-60fps.mp4",
+      "bytes": 1736303
+    },
+    {
+      "file": "final/noon/cv-out-60fps.mp4",
+      "bytes": 1197782
+    },
+    {
+      "file": "final/noon/card-in-60fps.mp4",
+      "bytes": 1129909
+    },
+    {
+      "file": "final/noon/card-out-60fps.mp4",
+      "bytes": 1191559
+    },
+    {
+      "file": "final/noon/swap-archive-60fps.mp4",
+      "bytes": 170218
+    },
+    {
+      "file": "final/noon/swap-selected-60fps.mp4",
+      "bytes": 172085
+    },
+    {
+      "file": "final/evening/cv-in-60fps.mp4",
+      "bytes": 2167559
+    },
+    {
+      "file": "final/evening/cv-out-60fps.mp4",
+      "bytes": 1445002
+    },
+    {
+      "file": "final/evening/card-in-60fps.mp4",
+      "bytes": 1356202
+    },
+    {
+      "file": "final/evening/card-out-60fps.mp4",
+      "bytes": 1402835
+    },
+    {
+      "file": "final/evening/swap-archive-60fps.mp4",
+      "bytes": 185760
+    },
+    {
+      "file": "final/evening/swap-selected-60fps.mp4",
+      "bytes": 188333
+    },
+    {
+      "file": "final/night-on/cv-in-60fps.mp4",
+      "bytes": 2265551
+    },
+    {
+      "file": "final/night-on/cv-out-60fps.mp4",
+      "bytes": 1515264
+    },
+    {
+      "file": "final/night-on/card-in-60fps.mp4",
+      "bytes": 1341940
+    },
+    {
+      "file": "final/night-on/card-out-60fps.mp4",
+      "bytes": 1355461
+    },
+    {
+      "file": "final/night-on/swap-archive-60fps.mp4",
+      "bytes": 189268
+    },
+    {
+      "file": "final/night-on/swap-selected-60fps.mp4",
+      "bytes": 188683
     }
   ],
   "finalRender": {
@@ -429,11 +573,32 @@
       "evening",
       "night-on"
     ],
+    "paperDetail": [
+      "morning",
+      "noon",
+      "evening",
+      "night-on"
+    ],
     "resolution": [
       1920,
       1080
     ],
-    "fps": 30
+    "fps": 60,
+    "sourceFps": 30,
+    "cvEntry": {
+      "file": "cv-in-60fps.mp4",
+      "fps": 60,
+      "duration": 1.1,
+      "motionStart": 0.03333333333333333,
+      "motionDuration": 1,
+      "endpointSettle": 0.03333333333333333,
+      "periods": [
+        "morning",
+        "noon",
+        "evening",
+        "night-on"
+      ]
+    }
   },
   "memory": {
     "profile": "compact",

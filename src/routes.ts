@@ -1,6 +1,7 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, createMemoryRouter, type RouteObject } from "react-router";
 import React from "react";
 import { Layout } from "./components/portfolio/Layout";
+import { deskCaseFrame } from "./portfolioNavigation";
 const OppoAudioCover = React.lazy(() => import("./components/portfolio/OppoAudioCover").then(m => ({default: m.OppoAudioCover})));
 const OppoAudio = React.lazy(() => import("./components/portfolio/OppoAudio").then(m => ({default: m.OppoAudio})));
 const VolvoTactile = React.lazy(() => import("./components/portfolio/VolvoTactile").then(m => ({default: m.VolvoTactile})));
@@ -32,7 +33,7 @@ const HapticsTest = React.lazy(() =>
   }))
 );
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
@@ -66,4 +67,19 @@ export const router = createBrowserRouter([
       { path: "haptics-test", Component: HapticsTest },
     ],
   },
-]);
+];
+
+const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+export const router = deskCaseFrame
+  ? createMemoryRouter(routes, { basename, initialEntries: [location.pathname] })
+  : createBrowserRouter(routes, { basename });
+
+if (deskCaseFrame) {
+  let activePath = location.pathname;
+  router.subscribe(({ location: current }) => {
+    if (current.pathname === activePath) return;
+    activePath = current.pathname;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    window.parent.postMessage({ type: "desk:case-route", path: activePath }, location.origin);
+  });
+}

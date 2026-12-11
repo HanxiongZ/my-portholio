@@ -2,6 +2,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import { Outlet, useLocation } from "react-router";
 import { Header } from "./Header";
 import { StarField } from "./StarField";
+import { deskCaseFrame } from "../../portfolioNavigation";
 
 export interface OutletContextType {
   isDark: boolean;
@@ -41,13 +42,15 @@ function isDaytime(lat: number, lng: number): boolean {
 }
 
 export function Layout() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => !deskCaseFrame || new URLSearchParams(window.location.search).get("theme") === "dark");
+  const location = useLocation();
 
   // TEMPORARY: hide the StarField on the haptics sandbox page.
-  const hideStarField = useLocation().pathname === "/haptics-test";
+  const hideStarField = location.pathname === "/haptics-test";
 
   // Initialize theme based on Umeå sunrise/sunset
   useEffect(() => {
+    if (deskCaseFrame) return;
     const UMEA_LAT = 63.8258;
     const UMEA_LNG = 20.2630;
     setIsDark(!isDaytime(UMEA_LAT, UMEA_LNG));
@@ -55,12 +58,14 @@ export function Layout() {
 
   return (
     <div
-      className={`min-h-screen font-sans selection:bg-pink-500 selection:text-white transition-colors duration-1000 ${isDark ? "dark" : ""}`}
+      className={`min-h-screen font-sans selection:bg-pink-500 selection:text-white transition-colors duration-1000 ${location.pathname === "/" ? "portfolio-home-layout" : ""} ${isDark ? "dark" : ""}`}
     >
       <div
         className={`min-h-screen text-foreground relative transition-colors duration-1000 ${isDark ? "bg-[#0A0F1C]" : "bg-[#F7F9FC]"}`}
         style={
-          isDark
+          deskCaseFrame
+            ? { backgroundColor: isDark ? "#0a0f1c" : "#f7f9fc" }
+            : isDark
             ? {
                 backgroundImage: `
             radial-gradient(circle at 15% 25%, rgba(106, 247, 154, 0.03) 0%, transparent 50%),
@@ -72,15 +77,15 @@ export function Layout() {
             : {}
         }
       >
-        {!hideStarField && <StarField isDark={isDark} />}
+        {!deskCaseFrame && !hideStarField && <StarField isDark={isDark} />}
 
         <div className="relative z-10">
-          <Header isDark={isDark} setIsDark={setIsDark} />
-          <main>
+          {!deskCaseFrame && <Header isDark={isDark} setIsDark={setIsDark} />}
+          <main style={deskCaseFrame ? { paddingTop: "clamp(28px, 5vh, 54px)" } : undefined}>
             <Suspense
               fallback={
                 <div className="min-h-screen flex items-center justify-center text-foreground/40 font-mono text-sm tracking-widest uppercase">
-                  Loading...
+                  {deskCaseFrame ? "" : "Loading..."}
                 </div>
               }
             >

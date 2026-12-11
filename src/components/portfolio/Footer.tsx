@@ -11,7 +11,7 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="max-w-4xl mx-auto backdrop-blur-sm p-4 md:p-8 rounded-sm">
+          <div className="home-contact-inner max-w-4xl mx-auto backdrop-blur-sm p-4 md:p-8 rounded-sm">
             <span className="type-footer-label inline-block font-mono uppercase text-foreground/40 mb-6">
               Contact
             </span>
@@ -22,10 +22,10 @@ export function Footer() {
               I'm currently working on my master thesis project, and looking for jobs as a designer:).
             </p>
 
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-20">
+            <div className="home-contact-actions flex flex-col md:flex-row items-center justify-center gap-4 mb-20">
               <a 
                 href="mailto:hanxiongzhang@hotmail.com"
-                className="portfolio-button min-w-[200px]"
+                className="home-contact-email portfolio-button min-w-[200px]"
               >
                 <span className="type-footer-action normal-case">hanxiongzhang@hotmail.com</span>
               </a>
@@ -50,7 +50,7 @@ export function Footer() {
               </a>
             </div>
 
-            <div className="border-t border-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono uppercase text-foreground/40 tracking-wider">
+            <div className="home-contact-copyright border-t border-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono uppercase text-foreground/40 tracking-wider">
               <span>© {new Date().getFullYear()} Hanxiong Zhang 张翰雄</span>
               <span></span>
             </div>

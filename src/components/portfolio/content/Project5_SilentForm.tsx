@@ -5,6 +5,7 @@ import { AudioDome } from "./AudioDome";
 interface Props {
   project: Project;
   slugify: (text: string) => string;
+  compactProcess?: boolean;
 }
 
 // ── Asset slots ───────────────────────────────────────────────────────────────
@@ -15,7 +16,11 @@ import imgConcept2 from "../../../assets/holoaudio_concept2.jpg";
 import imgConcept3 from "../../../assets/holoaudio_concept3.jpg";
 // ─────────────────────────────────────────────────────────────────────────────
 
-export function Project5_SilentForm({ project: _project, slugify }: Props) {
+function ProcessDisclosure({ compact, children }: { compact?: boolean; children: React.ReactNode }) {
+  return compact ? <details className="oa-process-disclosure"><summary>Explore the spatial interaction process</summary>{children}</details> : <>{children}</>;
+}
+
+export function Project5_SilentForm({ project: _project, slugify, compactProcess }: Props) {
   const scrollToPrototype = () => {
     const el = document.getElementById(slugify("Prototype"));
     if (!el) return;
@@ -263,7 +268,7 @@ export function Project5_SilentForm({ project: _project, slugify }: Props) {
       </p>
 
       {/* ── Vibe coding process log ───────────────────────────────────────── */}
-      <div
+      <ProcessDisclosure compact={compactProcess}><div
         style={{
           marginBottom: "64px",
           fontFamily: "Manrope, sans-serif",
@@ -342,6 +347,8 @@ export function Project5_SilentForm({ project: _project, slugify }: Props) {
           </div>
         </div>
       </div>
+
+      </ProcessDisclosure>
 
       {/* Explore Prototype CTA */}
       <div className="flex justify-center" style={{ marginBottom: "80px" }}>

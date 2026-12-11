@@ -5,7 +5,7 @@ import { OppoDolbyImprovements } from './OppoDolbyImprovements';
 const asset = (name: string) => `/images/oppo-dolby-detail/${name}`;
 
 
-function LayoutStudy() {
+export function LayoutStudy() {
   return <Artwork width={660} height={412} className="oa-dolby-wireframe">
     <div className="oa-dolby-wire-phone">
       <div className="oa-dolby-wire-toggle"><img src={asset('d7653.svg')} alt=""/></div>
@@ -23,7 +23,7 @@ function LayoutStudy() {
   </Artwork>;
 }
 
-function CardSpecification() {
+export function CardSpecification() {
   return <Artwork width={660} height={218} className="oa-dolby-card-spec">
     <div className="oa-dolby-spec-selected">
       <span className="oa-spec-button-type">Botton/S<br/>Medium</span>

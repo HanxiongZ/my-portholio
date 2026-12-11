@@ -5,7 +5,7 @@ const asset = (file: string) => `/images/oppo-spatial/${file}`;
 function Tip({ children, direction, className }: { children: string; direction: 'left' | 'down'; className: string }) {
  return <div className={`os-tip os-tip--${direction} ${className}`}><span>{children}</span><img src={asset(direction === 'down' ? '8b904.svg' : '5b8d3.svg')} alt=""/></div>;
 }
-function OrientationDiagram() {
+export function OrientationDiagram() {
  return <Artwork width={646.1} height={409} className="os-orientation-diagram">
  <div className="os-crop os-source-left"><img src={asset('9823c.png')} alt=""/></div>
  <div className="os-crop os-source-right"><img src={asset('9823c.png')} alt=""/></div>
@@ -13,7 +13,7 @@ function OrientationDiagram() {
  <Tip direction="down" className="os-tip-head">Head</Tip><Tip direction="left" className="os-tip-audio">Audio</Tip><Tip direction="left" className="os-tip-screen">Screen</Tip>
  </Artwork>;
 }
-function ModeIllustration({ mode }: { mode: 'Off' | 'Fixed' | 'Head tracking' }) {
+export function ModeIllustration({ mode }: { mode: 'Off' | 'Fixed' | 'Head tracking' }) {
  return <figure className="os-mode-figure"><Artwork width={345} height={266} className="os-mode-art">
  {mode === 'Off' ? <><div className="os-crop os-off-listener"><img src={asset('9823c.png')} alt=""/></div><img className="os-off-sources" src={asset('e2f3a.png')} alt="Spatial Audio off"/></> : mode === 'Fixed' ? <div className="os-crop os-fixed"><img src={asset('ab156.png')} alt="Fixed spatial audio"/></div> : <>
  <div className="os-crop os-tracking"><img src={asset('9ef66.png')} alt="Head tracking spatial audio"/></div>
@@ -24,7 +24,7 @@ function ModeIllustration({ mode }: { mode: 'Off' | 'Fixed' | 'Head tracking' })
  </>}
  </Artwork><figcaption>{mode}</figcaption></figure>;
 }
-function HierarchyDiagram() {
+export function HierarchyDiagram() {
  return <Artwork width={646} height={457} className="os-hierarchy-diagram"><div className="os-hierarchy-phone"><div className="os-hierarchy-card">
  <div className="os-crop os-hierarchy-listener"><img src={asset('c517d.png')} alt="Spatial Audio illustration above a compact Listen button and three mode controls"/></div>
  <span className="os-wire-listen">Listen button</span>

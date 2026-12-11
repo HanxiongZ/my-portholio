@@ -104,9 +104,9 @@ const ExperienceItem = ({ item }: { item: ResumeItem }) => {
         href={item.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group recognition-link portfolio-arrow-context block py-3 px-0 hover:bg-foreground hover:text-background hover:px-3 hover:-mx-3 transition-all duration-300 cursor-pointer backdrop-blur-sm"
+        className="home-resume-row group recognition-link portfolio-arrow-context block py-3 px-0 hover:bg-foreground hover:text-background hover:px-3 hover:-mx-3 transition-all duration-300 cursor-pointer backdrop-blur-sm"
       >
-        <div className="grid grid-cols-1 md:grid-cols-8 gap-4 items-baseline">
+        <div className="home-resume-columns grid grid-cols-1 md:grid-cols-8 gap-4 items-baseline">
           {/* Year */}
           <div className="col-span-1 md:col-span-1">
             <span className="type-resume-meta font-mono text-foreground/40 group-hover:text-background/60 transition-colors uppercase">
@@ -122,13 +122,13 @@ const ExperienceItem = ({ item }: { item: ResumeItem }) => {
           </div>
 
           {/* Details */}
-          <div className="col-span-1 md:col-span-4 flex justify-between items-baseline">
-             <div className="flex items-center gap-2">
+          <div className="home-recognition-details col-span-1 md:col-span-4 flex justify-between items-baseline">
+             <div className="home-recognition-labels flex items-center gap-2">
                <span className="type-resume-detail text-foreground/70 group-hover:text-background/80 transition-colors">
                  {item.subtitle}
                </span>
                {item.type && (
-                 <span className="type-resume-secondary hidden sm:inline-block font-mono text-foreground/30 group-hover:text-background/40 transition-colors uppercase border border-foreground/10 group-hover:border-background/20 px-1 rounded">
+                 <span className="type-resume-secondary hidden sm:inline-block font-mono text-foreground/30 group-hover:text-background/40 transition-colors">
                    {item.type}
                  </span>
                )}
@@ -142,8 +142,8 @@ const ExperienceItem = ({ item }: { item: ResumeItem }) => {
 
   // Static Item (Work / Education)
   return (
-    <div className="block border-t border-foreground/10 py-3 px-0 backdrop-blur-sm">
-      <div className="grid grid-cols-1 md:grid-cols-8 gap-4 items-baseline">
+    <div className={`home-resume-row ${item.description ? "home-resume-row--detailed" : ""} block border-t border-foreground/10 py-3 px-0 backdrop-blur-sm`}>
+      <div className="home-resume-columns grid grid-cols-1 md:grid-cols-8 gap-4 items-baseline">
         {/* Year */}
         <div className="col-span-1 md:col-span-1">
           <span className="type-resume-meta font-mono text-foreground/40 uppercase">
@@ -188,13 +188,14 @@ export function Experience() {
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         
         {/* --- HEADER (TOP) --- */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-16">
+        <div className="home-experience-heading grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-16">
            <div className="col-span-2 md:col-span-4 pl-2 md:pl-3 backdrop-blur-sm">
              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="home-section-label-block"
               >
                 <span className="type-section-label inline-block font-mono uppercase text-foreground/40 mb-2">
                   Experience

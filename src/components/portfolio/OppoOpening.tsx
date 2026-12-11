@@ -24,7 +24,7 @@ function OpeningPanel({ creative = false, shaderPath }: { creative?: boolean; sh
   </div>;
 }
 
-export function OppoOpening() {
+export function OppoOpening({ artworkOnly = false }: { artworkOnly?: boolean } = {}) {
   // Keep the previous artwork available for direct visual comparison.
   const previous = new URLSearchParams(window.location.search).get('backdrop') === 'previous';
   const directory = `/coloros-fluid/${previous ? 'blue-teal' : 'mesh-grain'}`;
@@ -35,10 +35,10 @@ export function OppoOpening() {
     '--oa-backdrop-right': `url('${directory}/${previous ? 'fluid-right-cyan' : 'fluid-right-violet'}.png')`,
   } as React.CSSProperties;
   return <div className="oa-redesigned-opening" style={backdropStyle}>
-    <header className="oa-new-heading">
+    {!artworkOnly && <header className="oa-new-heading">
       <h1>ColorOS<span>.</span></h1>
       <div className="oa-new-description"><p>Shaping everyday<br />multimedia experiences.</p><p>UX Design · 2023</p></div>
-    </header>
+    </header>}
     <figure className="oa-new-figure">
       <div className="oa-opening-gallery">
         <div className="oa-opening-background" aria-hidden="true"><OppoFluidBackdrop shaderPath={shaderPath} /></div>

@@ -7,6 +7,7 @@ import { Constellation } from "./Constellation";
 import { Footer } from "./Footer";
 import { motion } from "motion/react";
 import type { OutletContextType } from "./Layout";
+import "./home-typography.css";
 
 export function Home() {
   const { isDark } = useOutletContext<OutletContextType>();

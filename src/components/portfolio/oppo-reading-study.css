@@ -1,0 +1,64 @@
+/* Desktop reading study. The original ColorOS page remains the default. */
+@media (min-width: 1024px) {
+  .oa-page.oa-reading-study { --oa-reading-blue: #0066ff; }
+  .oa-page.oa-reading-study .oa-reading { padding-top: 144px; }
+  .oa-page.oa-reading-study .oa-context { padding-bottom: 144px; }
+  .oa-page.oa-reading-study .oa-context-index {
+    height: auto; padding: 0 0 20px; border-bottom: 1px solid rgba(0,0,0,.22);
+    font-size: 14px; line-height: 20px; letter-spacing: -.01em;
+  }
+  .oa-page.oa-reading-study .oa-context-content { padding-top: 56px; }
+  .oa-page.oa-reading-study .oa-context-heading { align-items: flex-start; }
+  .oa-page.oa-reading-study .oa-context-heading h2 {
+    font-size: clamp(40px,3.3vw,52px); line-height: 1.18; letter-spacing: -.035em;
+  }
+  .oa-page.oa-reading-study .oa-context-heading img { width: 190px; height: auto; margin-top: 14px; }
+  .oa-page.oa-reading-study .oa-context-paragraph { padding-top: 28px; min-height: 0; }
+  .oa-page.oa-reading-study .oa-context-paragraph p { font-size: 17px; line-height: 1.6; max-width: 56ch; }
+  .oa-page.oa-reading-study .oa-context-meta { padding-top: 56px; }
+
+  .oa-page.oa-reading-study .oa-audio-introduction { padding: 0 0 40px; }
+  .oa-page.oa-reading-study .oa-audio-intro-row {
+    display: grid; grid-template-columns: minmax(280px,.8fr) minmax(0,1.2fr);
+    align-items: center; gap: clamp(48px, 5vw, 88px); padding: 64px 0 40px;
+  }
+  .oa-page.oa-reading-study .oa-audio-intro-copy { grid-column: 1; grid-row: 1; width: auto; }
+  .oa-page.oa-reading-study .oa-settings-viewport { grid-column: 2; grid-row: 1; }
+  .oa-page.oa-reading-study .oa-audio-intro-copy h2 {
+    font-size: clamp(32px,2.75vw,44px); line-height: 1.2; letter-spacing: -.035em; max-width: 16ch; margin-bottom: 24px;
+  }
+  .oa-page.oa-reading-study .oa-audio-intro-copy p,
+  .oa-page.oa-reading-study .oa-dolby-detail-copy p,
+  .oa-page.oa-reading-study .oa-dolby-study-copy > p,
+  .oa-page.oa-reading-study .os-copy p,
+  .oa-page.oa-reading-study .os-detail-copy p { font-size: 16px; line-height: 1.65; }
+  .oa-page.oa-reading-study .oa-dolby-detail { padding: 64px 0 128px; }
+  .oa-page.oa-reading-study .oa-dolby-detail-row--product,
+  .oa-page.oa-reading-study .os-overview-panel { border-radius: 12px; }
+  .oa-page.oa-reading-study .oa-dolby-detail-copy h2,
+  .oa-page.oa-reading-study .os-overview-title h2 { font-size: 40px; line-height: 1.2; letter-spacing: -.035em; }
+  .oa-page.oa-reading-study .oa-dolby-detail-copy .oa-dolby-detail-lead { font-size: 21px; line-height: 1.45; margin: 16px 0 24px; }
+  .oa-page.oa-reading-study .oa-dolby-detail-keywords { margin-top: 24px; font-size: 13px; line-height: 1.6; }
+  .oa-page.oa-reading-study .oa-dolby-detail-row--study { padding-top: 112px; }
+  .oa-page.oa-reading-study .oa-dolby-detail-row--component { padding-top: 72px; }
+  .oa-page.oa-reading-study .oa-dolby-improvement-one,
+  .oa-page.oa-reading-study .oa-dolby-improvement-two { margin-top: 48px; padding-top: 72px; border-top: 1px solid rgba(0,0,0,.12); }
+  .oa-page.oa-reading-study .os-section { padding-top: 0; border-top: 1px solid rgba(0,0,0,.22); }
+  .oa-page.oa-reading-study .os-overview { padding-top: 96px; }
+  .oa-page.oa-reading-study .os-overview-title p { font-size: 20px; line-height: 1.45; }
+  .oa-page.oa-reading-study .os-overview-contribution p { line-height: 1.6; }
+  .oa-page.oa-reading-study .os-visual,
+  .oa-page.oa-reading-study .os-hierarchy { padding-top: 104px; }
+  .oa-page.oa-reading-study .os-copy { padding-block: 64px; }
+  .oa-page.oa-reading-study .os-copy h3,
+  .oa-page.oa-reading-study .oa-dolby-study-copy h3 { font-size: 30px; line-height: 1.25; letter-spacing: -.03em; }
+  .oa-page.oa-reading-study .os-label,
+  .oa-page.oa-reading-study .oa-dolby-study-label { font-size: 14px; line-height: 1.5; }
+  .oa-page.oa-reading-study .os-mode-row { padding-top: 48px; padding-bottom: 64px; }
+  .oa-page.oa-reading-study .oa-holo { padding-top: 144px; }
+  .oa-page.oa-reading-study .oa-holo > h2 { margin: 0 0 64px; }
+  .oa-page.oa-reading-study .oa-sectionbar { padding-top: 20px; font-size: 14px; text-transform: none; letter-spacing: 0; }
+  .oa-page.oa-reading-study .oa-process-disclosure { margin: 72px 0; border-top: 1px solid rgba(0,0,0,.2); border-bottom: 1px solid rgba(0,0,0,.2); }
+  .oa-page.oa-reading-study .oa-process-disclosure summary { cursor: pointer; padding: 22px 0; font: 500 16px/1.5 Manrope,sans-serif; }
+  .oa-page.oa-reading-study .oa-process-disclosure > div { margin: 0 0 24px !important; }
+}

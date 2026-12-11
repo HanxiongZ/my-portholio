@@ -14,6 +14,7 @@ import {
 } from "react-router";
 import { allProjects, mainProjects } from "./Projects";
 import { sideProjects } from "./Projects";
+import { closeDeskCase, deskCaseFrame, projectPath } from "../../portfolioNavigation";
 
 // Lazy load project content components to reduce initial bundle size
 const Project1_VolvoThesis = React.lazy(() =>
@@ -123,6 +124,7 @@ export function ProjectDetail() {
 
   const handleBack = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (deskCaseFrame) { closeDeskCase(); return; }
     navigate("/", { state: { scrollToProjects: true } });
   };
 
@@ -141,10 +143,11 @@ export function ProjectDetail() {
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={deskCaseFrame ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="relative w-full min-h-screen pt-32 pb-12 md:pt-40 md:pb-0"
+      style={deskCaseFrame ? { paddingTop: 0 } : undefined}
     >
       {/* BACKGROUND GRID — full-height lines: 1, 3, 4 */}
       <div className="absolute left-0 right-0 top-0 bottom-0 pointer-events-none z-0">
@@ -178,7 +181,7 @@ export function ProjectDetail() {
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         {/* --- NAVIGATION --- */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-12 md:mb-24">
+        {!deskCaseFrame && <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 mb-12 md:mb-24">
           <div className="col-span-2 md:col-span-12 backdrop-blur-sm">
             <button
               onClick={handleBack}
@@ -188,7 +191,7 @@ export function ProjectDetail() {
               Back to Home
             </button>
           </div>
-        </div>
+        </div>}
 
         {/* --- HERO HEADER --- */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 mb-12 md:mb-24 items-end">
@@ -331,7 +334,7 @@ export function ProjectDetail() {
               {mainProjects.map((p) => (
                 <Link
                   key={p.id}
-                  to={`/project/${p.id}`}
+                  to={projectPath(p.id)}
                   className={`
                     group flex flex-col justify-between w-48 md:w-56 h-32 md:h-40 p-5 shrink-0 transition-all duration-300 border
                     ${
@@ -391,7 +394,7 @@ export function ProjectDetail() {
               {sideProjects.map((p) => (
                 <Link
                   key={p.id}
-                  to={`/project/${p.id}`}
+                  to={projectPath(p.id)}
                   className={`
                     group flex flex-col justify-between w-48 md:w-56 h-32 md:h-40 p-5 shrink-0 transition-all duration-300 border
                     ${
@@ -461,7 +464,7 @@ export function ProjectDetail() {
 
                 <div className="flex items-end justify-between">
                   <h4 className="text-base font-bold uppercase leading-tight tracking-wide">
-                    View All
+                    {deskCaseFrame ? "Back to Works" : "View All"}
                   </h4>
                 </div>
               </button>

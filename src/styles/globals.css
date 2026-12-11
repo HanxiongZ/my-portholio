@@ -11,8 +11,8 @@
   --hero-body-tracking: -0.14px;
   --type-action-size: 14px;
   --type-action-weight: 500;
-  --type-action-line-height: 22px;
-  --type-action-tracking: 0px;
+  --type-action-line-height: 20px;
+  --type-action-tracking: -0.14px;
   --type-section-label-size: 14px;
   --type-section-label-weight: 400;
   --type-section-label-line-height: 12px;
@@ -374,9 +374,29 @@ body {
   overflow-x: clip;
 }
 
-/* Portfolio directional button system — Figma node 3348:179 */
+/* Homepage font selection uses the visitor's installed fonts. */
+.portfolio-home-layout {
+  --font-home: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-home);
+  font-family: var(--font-home);
+}
+
+.portfolio-home-layout :is(
+  .font-sans,
+  .portfolio-button,
+  .portfolio-tag,
+  .font-\[\'Manrope\'\]
+) {
+  font-family: var(--font-home);
+}
+
+.portfolio-logo {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Portfolio button system — Figma hover node 3451:2368. */
 :root {
-  --portfolio-directional-radius: 16px;
+  --portfolio-directional-radius: 0px;
 }
 
 /* Portfolio tag system — Figma node 3355:12 */
@@ -436,8 +456,8 @@ body {
 
 .portfolio-button {
   --portfolio-button-fg: rgba(0, 0, 0, 0.9);
-  --portfolio-button-hover-bg: #0a0f1c;
-  --portfolio-button-hover-fg: rgba(255, 255, 255, 0.92);
+  --portfolio-button-hover-bg: #000000;
+  --portfolio-button-hover-fg: #ffffff;
   --portfolio-button-icon-filter: none;
   --portfolio-button-hover-icon-filter: invert(1);
   display: inline-flex;
@@ -445,7 +465,7 @@ body {
   justify-content: center;
   overflow: hidden;
   gap: 20px;
-  padding: 8px 14px;
+  padding: 12px 24px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -458,14 +478,13 @@ body {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 160ms ease, background-color 160ms ease,
-    border-radius 160ms ease;
+  transition: color 160ms ease, background-color 160ms ease;
 }
 
 .dark .portfolio-button {
   --portfolio-button-fg: rgba(255, 255, 255, 0.9);
   --portfolio-button-hover-bg: #ffffff;
-  --portfolio-button-hover-fg: rgba(0, 0, 0, 0.9);
+  --portfolio-button-hover-fg: #000000;
   --portfolio-button-icon-filter: invert(1);
   --portfolio-button-hover-icon-filter: none;
 }

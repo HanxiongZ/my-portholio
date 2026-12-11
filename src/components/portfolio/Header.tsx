@@ -97,6 +97,7 @@ export function Header({
         <div className="col-span-1 md:col-span-2 pl-2 md:pl-3">
           <Link
             to="/"
+            className="portfolio-logo"
             onClick={(e) => {
               e.preventDefault();
               if (location.pathname === "/") {
@@ -193,7 +194,7 @@ export function Header({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: i * 0.1 }}
-                className="text-3xl font-bold tracking-[0.2em] uppercase text-foreground hover:text-pink-500 transition-colors cursor-pointer"
+              className="home-menu-link text-3xl font-bold tracking-[0.2em] uppercase text-foreground hover:text-pink-500 transition-colors cursor-pointer"
               >
                 {item.name}
               </motion.a>
