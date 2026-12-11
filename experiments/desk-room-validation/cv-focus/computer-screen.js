@@ -6,7 +6,7 @@ import {mountProjectWindow} from './project-window.js';
 export function mountComputerPortfolio({screen,projects,archivedProjects,setSuspended,captureRoom,restoreRoom}){
  const stage=screen.closest('#stage');
  const viewport=stage.closest('.viewport');
- const typography=new URLSearchParams(location.search).get('gallery')==='reading'?'reading':'figma';
+ const typography='figma';
  const windowView=document.createElement('section');
  windowView.className='portfolio-window';
  windowView.dataset.mode='small';

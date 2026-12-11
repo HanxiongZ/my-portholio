@@ -18,13 +18,15 @@
             "@types/react-dom": "^19.2.3",
             "@vitejs/plugin-react-swc": "^3.10.2",
             "esbuild": "0.25.12",
+            "meshoptimizer": "^1.3.0",
             "vite": "6.3.5"
       },
       "scripts": {
             "dev": "vite",
-            "build": "vite build",
+            "build": "node scripts/build-site.mjs",
             "preview": "node scripts/serve.mjs",
             "build:desk": "node experiments/desk-room-validation/build-embedded-portfolio.mjs --published-assets && node experiments/desk-room-validation/cv-focus-build.mjs --current --published-assets",
+            "publish:desk": "node scripts/publish-desk.mjs",
             "preview:desk": "node experiments/desk-room-validation/server.mjs --current",
             "dev:desk": "npm run build:desk && npm run preview:desk"
       }

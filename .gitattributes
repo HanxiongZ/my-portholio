@@ -1,0 +1,2 @@
+# The desk build scripts match source text that contains \n: keep these files LF on every OS.
+experiments/desk-room-validation/** text=auto eol=lf

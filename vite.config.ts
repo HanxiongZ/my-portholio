@@ -4,22 +4,9 @@
   import path from 'path';
   import fs from 'fs';
 
-  // The site root is the 3D desk (public/current-desk, served at "/" through a
-  // rewrite in vercel.json). This React app only renders the project pages and
-  // lives under /portfolio/. Everything in public/ is copied to the build root.
-  const outRoot = path.resolve(__dirname, 'build');
-  function sitePublic(): Plugin {
-    return {
-      name: 'site-public',
-      apply: 'build',
-      buildStart() {
-        fs.rmSync(outRoot, { recursive: true, force: true });
-      },
-      closeBundle() {
-        fs.cpSync(path.resolve(__dirname, 'public'), outRoot, { recursive: true });
-      },
-    };
-  }
+  // The deployed site is public/ (see scripts/build-site.mjs). This config serves the project
+  // pages in development, and experiments/desk-room-validation/build-embedded-portfolio.mjs
+  // uses it to build them for the desk's project window (npm run build:desk).
   // Dev: serve public/ at the root too, and the desk at "/", like production.
   function devDesk(): Plugin {
     return {
@@ -46,7 +33,7 @@
   return {
     base: '/portfolio/',
     publicDir: false,
-    plugins: [react(), sitePublic(), devDesk()],
+    plugins: [react(), devDesk()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

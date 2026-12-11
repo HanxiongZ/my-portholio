@@ -302,6 +302,14 @@ export async function createRoom(options){
   },
   canSwap:()=>phase==='home'&&!wanted&&!suspended&&!externalFocused&&stage.dataset.lightSwitching!=='true'
  }):undefined;
+ if(currentObjects){
+  const intent={};
+  for(const hotspot of stage.querySelectorAll('[data-action="resume"],[data-action="contact"]')){
+   const name=hotspot.dataset.action;
+   hotspot.addEventListener('pointerenter',()=>{clearTimeout(intent[name]);intent[name]=setTimeout(()=>{if(phase==='home'&&!wanted&&!suspended&&hasFocusFilm(name))films[name]?.loadEntry(filmKey(),!reduced());},90);});
+   hotspot.addEventListener('pointerleave',()=>{clearTimeout(intent[name]);intent[name]=setTimeout(()=>{if(phase==='home'&&!wanted)films[name]?.release();},4000);});
+  }
+ }
  for(const button of document.querySelectorAll('[data-time]')){
   const key=button.dataset.time;
   button.disabled=key!=='noon'&&!(currentObjects&&(key==='night'||hasFinalStill(key)||

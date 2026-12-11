@@ -1,23 +1,34 @@
 import {Vector3} from 'three';
+import {frameStageSize} from '../room-engine.js';
 
 function projectOffset(stage, anchor, property, hotspot) {
   const projected = new Vector3();
-  let rest, originalProjection, previous;
+  let rest, originalProjection, previous, targets;
+  const name = property.slice(2, -'-outline-offset'.length);
+  // Elements that use the offset: the outline SVG, anything whose inline style references it, the hotspot.
+  const users = () => [...new Set([
+    ...stage.querySelectorAll(`.${name}-outline,[style*="${property}"]`),
+    ...(name === 'work' ? stage.querySelectorAll('.work-hotspot') : []),
+    ...(name === 'printer' ? stage.querySelectorAll('.resume-hotspot') : []),
+    ...(hotspot ? [hotspot] : []),
+  ])];
   return camera => {
+    const [width, height] = frameStageSize(stage);
     projected.copy(anchor).project(camera);
     rest ??= projected.clone();
     originalProjection ??= camera.projectionMatrix.elements[0];
     const scale = camera.projectionMatrix.elements[0] / originalProjection;
-    const left = (rest.x + 1) * stage.clientWidth / 2;
-    const top = (1 - rest.y) * stage.clientHeight / 2;
-    const x = (projected.x + 1) * stage.clientWidth / 2 - left * scale;
-    const y = (1 - projected.y) * stage.clientHeight / 2 - top * scale;
+    const left = (rest.x + 1) * width / 2;
+    const top = (1 - rest.y) * height / 2;
+    const x = (projected.x + 1) * width / 2 - left * scale;
+    const y = (1 - projected.y) * height / 2 - top * scale;
     const next = `matrix(${scale},0,0,${scale},${x},${y})`;
     if (next !== previous) {
-      stage.style.setProperty(property, next);
+      if (!targets || targets.some(element => !element.isConnected)) targets = users();
+      for (const element of targets) element.style.setProperty(property, next);
       if (hotspot) {
-        const hitX = parseFloat(hotspot.style.left) / 100 * stage.clientWidth;
-        const hitY = parseFloat(hotspot.style.top) / 100 * stage.clientHeight;
+        const hitX = parseFloat(hotspot.style.left) / 100 * width;
+        const hitY = parseFloat(hotspot.style.top) / 100 * height;
         hotspot.style.transformOrigin = '0 0';
         hotspot.style.transform = `translate(${x+(scale-1)*hitX}px,${y+(scale-1)*hitY}px) scale(${scale})`;
       }

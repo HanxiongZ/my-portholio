@@ -270,6 +270,9 @@ async function init3D(){
     state.engine.setMotion(state.motion);state.engine.setLighting(state.period,state.lamp);state.engine.setEnabled(state.mode==='3d');state.engine.setSuspended(panel.open);
     syncReading();
     window.dispatchEvent(new Event('desk:ready'));
+    (self.requestIdleCallback||setTimeout)(()=>fetch('/portfolio/index.html').then(r=>r.ok?r.text():'').then(html=>{
+      for(const [,href] of html.matchAll(/(?:src|href)="(\/portfolio\/assets\/[^"]+\.(?:js|css))"/g)){const link=document.createElement('link');link.rel='prefetch';link.href=href;document.head.append(link);}
+    }).catch(()=>{}),{timeout:4000});
   }catch(error){
     console.error('Desk 3D unavailable; image interactions remain available.',error);state.error=String(error);state.mode='image';$('#mode').textContent='渲染画面';$('#mode').setAttribute('aria-pressed','false');$('#mode').disabled=true;$('#render-status').textContent='渲染画面 · 就绪';$('#loading').classList.add('is-done');
     syncReading();

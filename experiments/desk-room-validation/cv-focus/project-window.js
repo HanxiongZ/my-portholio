@@ -48,8 +48,9 @@ export function mountProjectWindow({onClose,onNavigate}) {
   },
   hide(){
    if(dialog.open)dialog.close();
-   frame?.remove();
+   const old=frame;
    frame=null;startedOutside=false;
+   if(old)(self.requestIdleCallback?requestIdleCallback(()=>old.remove(),{timeout:1000}):setTimeout(()=>old.remove(),200));
   },
  };
 }

@@ -1,11 +1,20 @@
 import {FOCUS_DURATION_MS,focusEase} from './focus-motion.js';
 import {WebGLRenderer,Scene,PerspectiveCamera,Matrix4,Vector2,Vector3,Vector4,ShaderMaterial,TextureLoader,SRGBColorSpace,NoToneMapping,DoubleSide,LinearFilter,LinearMipmapLinearFilter} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {LIGHTING_KEYS,LIGHTING_ASSETS,lightingKey} from './lighting-presets.js';
 import {loadSceneLayout,placeDisplay} from './scene-layout.js';
 import {readingFrame} from './reading-view.js';
 import {currentRoomStill,finalMedia,hasFinalMotion} from './final-media.js';
 import {addDetailProjection} from './sticker-projection.js';
+
+// Stage size for the current frame: measured once, then reused until the frame's callback ends.
+const frameSizes=new Map();
+export function frameStageSize(stage){
+  let size=frameSizes.get(stage);
+  if(!size){size=[stage.clientWidth,stage.clientHeight];if(!frameSizes.size)queueMicrotask(()=>frameSizes.clear());frameSizes.set(stage,size);}
+  return size;
+}
 
 export async function createRoom({canvas,stage,screen,clock,layout,onReady,initialLighting='noon',memoryProfile='default',syncObjectOutlines,currentObjects=false}){
   const began=performance.now();
@@ -17,7 +26,7 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
   const roomImage=(key,archive=false)=>currentObjects
     ?currentRoomStill(key,archive)
     :archive?'./assets/'+key+'-archive.jpg':LIGHTING_ASSETS[key];
-  const [model,initialTexture]=await Promise.all([new GLTFLoader().loadAsync('./assets/desk-room.glb'),loader.loadAsync(roomImage(initialLighting))]);
+  const [model,initialTexture]=await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/desk-room.glb'),loader.loadAsync(roomImage(initialLighting))]);
   function prepare(texture){
     texture.colorSpace=SRGBColorSpace;texture.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
     texture.minFilter=LinearMipmapLinearFilter;texture.magFilter=LinearFilter;texture.generateMipmaps=true;return texture;
@@ -113,7 +122,16 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
   await Promise.all(paperLabels.map(async label=>{
     const texture=await loadPaper(label,initialLighting);paperUniforms[label]={uWeights:uniforms.uWeights,...Object.fromEntries(textureNames.map(name=>[name,{value:texture}]))};
   }));
-  const textures=new Map([[initialLighting,initialTexture]]),pendingTextures=new Map();let lightingRequest=0,meshCount=0,triangles=0;
+  const textures=new Map([[initialLighting,initialTexture]]),pendingTextures=new Map(),retiring=new Set();
+  function disposeRetired(){
+    for(const texture of retiring){
+      if(texture===initialTexture||textureNames.some((name,i)=>uniforms[name].value===texture&&targetWeights[i]===1))continue;
+      for(const name of textureNames)if(uniforms[name].value===texture)uniforms[name].value=initialTexture;
+      for(const [id,cached] of textures)if(cached===texture)textures.delete(id);
+      texture.dispose();
+    }
+    retiring.clear();
+  }let lightingRequest=0,meshCount=0,triangles=0;
   function dropDetail(){
     if(!compact)return;
     for(const [id,texture]of paperTextures){if(!id.endsWith(':full'))continue;
@@ -204,10 +222,11 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
   const frameIntervals=[],anchors=Object.fromEntries(Object.entries(metadata.overlays||{}).map(([name,data])=>[name,data.corners.map(p=>new Vector3().fromArray(p))]));
   const dimensions=()=>({width:stage.clientWidth,height:stage.clientHeight,viewWidth:innerWidth,viewHeight:innerHeight});
   function syncOverlays(){
+    const [width,height]=frameStageSize(stage);
     for(const [name,points] of Object.entries(anchors)){
       if(enabled&&!currentObjects&&((reading&&name!==reading)||(!reading&&zooming)))continue;
       const quad=enabled?points.map(point=>{const p=point.clone().project(camera);return[(p.x+1)/2,(1-p.y)/2];}):metadata.overlays[name].quad;
-      placeDisplay(name==='clock'?clock:name==='screen'?screen:stage.querySelector(`[data-surface="${name}"]`),quad,stage.clientWidth,stage.clientHeight,name!=='screen');
+      placeDisplay(name==='clock'?clock:name==='screen'?screen:stage.querySelector(`[data-surface="${name}"]`),quad,width,height,name!=='screen');
     }
     syncObjectOutlines?.(camera);
   }
@@ -271,7 +290,7 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
     camera.projectionMatrix.multiplyMatrices(crop,baseProjection);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     let lightDifference=0;
     for(let i=0;i<5;i++){uniforms.uWeights.value[i]+=(targetWeights[i]-uniforms.uWeights.value[i])*factor;lightDifference+=Math.abs(targetWeights[i]-uniforms.uWeights.value[i]);}
-    if(lightDifference<.001)uniforms.uWeights.value.splice(0,5,...targetWeights);
+    if(lightDifference<.001){uniforms.uWeights.value.splice(0,5,...targetWeights);if(retiring.size)disposeRetired();}
     if(inkFlight){
       const t=motion?Math.min(1,(now-inkFlight.start)/180):1;
       inkGain.value=inkFlight.from+(inkFlight.to-inkFlight.from)*(1-Math.pow(1-t,3));
@@ -309,6 +328,7 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
     const key=currentLight;
     function commit(){
       if(revision!==detailRevision)return;
+      for(const candidate of detailLayers)for(const [cached,texture] of candidate.maps)if(candidate!==layer||cached!==key){texture.dispose();candidate.maps.delete(cached);}
       for(const candidate of detailLayers)candidate.show(candidate===layer);
       stickerCloseup=layer===stickerLayer;
       detailResolution=layer?.maps.has(key)??false;
@@ -366,6 +386,8 @@ export async function createRoom({canvas,stage,screen,clock,layout,onReady,initi
       paperUniforms[label][name].value=detail||paperMaps[i];
     });
     for(let i=0;i<5;i++)targetWeights[i]=i===slot?1:0;
+    for(const other of textureNames)if(uniforms[other].value!==texture&&uniforms[other].value!==initialTexture)retiring.add(uniforms[other].value);
+    retiring.delete(texture);
     if(immediate)uniforms.uWeights.value.splice(0,5,...targetWeights);
     if(swapped){
       for(const [id,old] of textures){

@@ -58,7 +58,8 @@ export function mountPrintedInkFeedback({stage,scrollContent,reading,base,assetR
     if(hasFinalMotion(key))void loadMasks(key).catch(error=>console.warn('Printed button hover preload unavailable',error));
   }
   warm(base.getLightKey());
-  for(const url of Object.values(variants)){
+  for(const [key,url] of Object.entries(variants)){
+    if(hasFinalMotion(key))continue;
     void base.preloadDownloadButtonHover?.(url).catch(error=>console.warn('Printed button hover preload unavailable',error));
   }
 

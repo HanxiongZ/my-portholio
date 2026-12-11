@@ -1,5 +1,5 @@
 {
-  "version": "22cf97140a7c",
+  "version": "91247b427ea8",
   "localOnly": true,
   "method": "One Cycles scene and camera path; original materials, light and animated focus; low-sample motion blur interiors, sharp still endpoints",
   "assets": [
@@ -16,12 +16,24 @@
       "bytes": 1346879
     },
     {
+      "file": "desk-room.glb",
+      "bytes": 1608852
+    },
+    {
+      "file": "Hanx_CV_2026.pdf",
+      "bytes": 857961
+    },
+    {
+      "file": "resume-links.json",
+      "bytes": 724
+    },
+    {
       "file": "scene.json",
-      "bytes": 9502
+      "bytes": 9977
     },
     {
       "file": "card-camera-path.json",
-      "bytes": 40228
+      "bytes": 42076
     },
     {
       "file": "card-reading.png",
