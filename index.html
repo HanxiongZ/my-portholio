@@ -12,17 +12,20 @@
       content="Hanxiong Zhang — Interaction designer specializing in physical UX, haptics, and human-technology interaction. MFA candidate at Umeå Institute of Design."
     />
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZDYLBLE4LF');
-      // Load the tag after the page is up, so it doesn't compete with the first paint.
-      addEventListener('load', () => (self.requestIdleCallback || setTimeout)(() => {
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDYLBLE4LF';
-        document.head.append(s);
-      }, { timeout: 3000 }), { once: true });
+      // The desktop records navigation for its embedded project pages.
+      if (window.top === window.self) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZDYLBLE4LF');
+        // Load the tag after the page is up, so it doesn't compete with the first paint.
+        addEventListener('load', () => (self.requestIdleCallback || setTimeout)(() => {
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZDYLBLE4LF';
+          document.head.append(s);
+        }, { timeout: 3000 }), { once: true });
+      }
     </script>
   </head>
 

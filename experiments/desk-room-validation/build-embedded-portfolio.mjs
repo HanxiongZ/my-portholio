@@ -17,7 +17,7 @@ if(!publishedAssets){
 }
 await build({root:workspace,configFile:workspace+'vite.config.ts',base:'/portfolio/',logLevel:'warn',build:{outDir:here+'dist/portfolio',emptyOutDir:true,copyPublicDir:!publishedAssets},plugins:[{
  name:'local-desk-embedding',enforce:'pre',
- transformIndexHtml(html){return html.replace(/<script\b[^>]*src="https:\/\/(?:www\.googletagmanager\.com|mcp\.figma\.com)[^"]*"[^>]*><\/script>/g,'').replace(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/g,'').replace('<head>','<head><script src="/cv-focus/portfolio-bridge.js"></script>');},
+ transformIndexHtml(html){return html.replace(/<script\b[^>]*src="https:\/\/(?:www\.googletagmanager\.com|mcp\.figma\.com)[^"]*"[^>]*><\/script>/g,'').replace('<head>','<head><script src="/cv-focus/portfolio-bridge.js"></script>');},
  transform(code,id){
   const path=id.split('?')[0];if(!path.startsWith(workspace+'src/'))return;
   if(path===workspace+'src/components/portfolio/projectImages.ts')for(const name of thumbs)code=code.replace('figma:asset/'+name,thumbnails+name);
