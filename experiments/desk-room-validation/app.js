@@ -1,5 +1,5 @@
 import {PERIOD_LABELS,getLocalPeriod,lightingKey} from './lighting-presets.js';
-import {currentRoomStill,hasFinalStill} from './final-media.js';
+import {currentRoomStill} from './final-media.js';
 import {loadSceneLayout,applyStaticLayout} from './scene-layout.js';
 import {createDeskClock,weatherIcon} from './desk-clock.js';
 import {readingFrame} from './reading-view.js';
@@ -135,12 +135,13 @@ function updateTime(periodOverride){
   document.body.dataset.period=state.period;
   $$('.scene-images [data-lighting]').forEach(img=>img.dataset.active=String(img.dataset.lighting===lightingKey(state.period,state.lamp)||(state.night&&img.dataset.lighting==='night-on')));
   const lighting=state.engine?.setLighting(state.period,state.lamp);
-  if(currentDesk&&state.mode==='image'&&(state.night||hasFinalStill(state.period))){
-    const key=lightingKey(state.period,state.lamp),images=$('.scene-images');
-    if(!images.querySelector(`[data-lighting="${key}"]`)){
-      const image=new Image();image.alt='';image.dataset.lighting=key;image.src=currentRoomStill(key);images.append(image);
-    }
-    for(const image of images.children)image.dataset.active=String(image.dataset.lighting===key);
+  if(currentDesk&&(!state.ready||state.mode==='image')){
+    const key=lightingKey(state.period,state.lamp);
+    const image=$('#noon-image');
+    image.dataset.lighting=key;
+    image.dataset.active='true';
+    const src=currentRoomStill(key,stage.dataset.disk==='archive');
+    if(image.getAttribute('src')!==src)image.src=src;
   }
   $('.lamp-hotspot').setAttribute('aria-pressed',String(state.night&&state.lamp));
   $('.lamp-hotspot').setAttribute('aria-label',currentDesk
@@ -259,7 +260,12 @@ $('#mode').addEventListener('click',()=>{
 });
 $('#motion').addEventListener('click',()=>{state.motion=!state.motion;state.engine?.setMotion(state.motion);updateMotion();});
 function updateMotion(){$('#motion').textContent=`视差 · ${state.motion?'开':'关'}`;$('#motion').setAttribute('aria-pressed',String(state.motion));}
-setInterval(()=>{if(state.time==='auto')updateTime();},60000);updateTime();updateMotion();
+function syncLocalTime(){
+  if(state.time==='auto'&&stage.dataset.diskSwapping!=='true'&&getLocalPeriod()!==state.period)updateTime();
+}
+setInterval(syncLocalTime,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLocalTime();});
+updateTime();updateMotion();
 window.__deskStudy={getState:()=>({mode:state.mode,time:state.time,period:state.period,night:state.night,lamp:state.lamp,focused:state.focused,reading:state.reading,readingProgress:state.readingProgress,ready:state.ready,error:state.error,clock:clock.getSnapshot(),stats:state.engine?.getStats()})};
 new ResizeObserver(()=>{if(state.layout){if(!state.ready||state.mode==='image')applyStaticLayout(state.layout,{stage,screen:$('#screen'),clock:$('#desk-clock')});syncReading();}}).observe($('#scene-fit'));
 async function init3D(){

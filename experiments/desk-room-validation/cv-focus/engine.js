@@ -83,7 +83,9 @@ export async function createRoom(options){
  const syncPrinter=currentObjects?mountPrinterOutline(stage,layout):null;
  const syncDesk=currentObjects?mountDeskOutlines(stage,layout):null;
  const syncObjectOutlines=camera=>{syncWork(camera);syncPrinter?.(camera);syncDesk?.(camera);};
- const [base,cv,card]=await Promise.all([createOriginalRoom({...options,initialLighting:'noon',memoryProfile:'compact',currentObjects,syncObjectOutlines,onReady(){}}),prepare('cv',mediaRoot,currentObjects&&!timingReview),currentObjects?prepare('card',mediaRoot,!timingReview).catch(error=>{console.warn(error);return null;}):null]);
+ const initialLighting=currentObjects?options.initialLighting:'noon';
+ const initialPeriod=initialLighting==='night-on'?'night':initialLighting;
+ const [base,cv,card]=await Promise.all([createOriginalRoom({...options,initialLighting,memoryProfile:'compact',currentObjects,syncObjectOutlines,onReady(){}}),prepare('cv',mediaRoot,currentObjects&&!timingReview),currentObjects?prepare('card',mediaRoot,!timingReview).catch(error=>{console.warn(error);return null;}):null]);
  const films={resume:cv,contact:card};
  let subject='resume',assets=cv;
  const layer=document.createElement('div');layer.className='cv-camera-layer';layer.setAttribute('aria-hidden','true');layer.append(assets.image,assets.forward,assets.backward);stage.append(layer);
@@ -286,7 +288,7 @@ export async function createRoom(options){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseIdle();});
  window.addEventListener('desk:portfolio',event=>{if(event.detail.active)releaseIdle();});
  new ResizeObserver(()=>{stageSize={w:stage.clientWidth,h:stage.clientHeight};if(phase==='reading'){if(subject==='resume'){scrollRange=maxPan();scrollContent.style.height=(scrollRange+stageSize.h)+'px';scrollView.scrollTo({top:progress*scrollRange,behavior:'instant'});recordScroll();}draw();}else if(current&&presentedTime!==null){movieFrame(current,phase==='entering'?'in':'out',presentedTime);}else if(phase==='returning'){draw();}}).observe(stage);
- let period='noon',lamp=false,staticResume=false,lightingChange=Promise.resolve(),lightRevision=0,queuedLighting=null;
+ let period=initialPeriod,lamp=initialLighting==='night-on',staticResume=false,lightingChange=Promise.resolve(),lightRevision=0,queuedLighting=null;
  function filmKey(){const key=lightingKey(period,lamp);return !timingReview&&hasFinalMotion(key)?key:null;}
  function hasFocusFilm(name){
   const available=filmKey()||period==='noon'&&(timingReview||!hasFinalStill('noon'));

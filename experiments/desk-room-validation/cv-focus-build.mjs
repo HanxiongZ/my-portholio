@@ -127,13 +127,20 @@ if(publishedAssets){
  const card=JSON.parse(await readFile(new URL('./assets/card-camera-path.json',out),'utf8'));
  required.push(...await encodeFinalMotion(new URL('./assets/',out),finalMotion,{cv:m.video,card:card.video}));
 }
+if(publishedAssets){
+ for(const key of periods){
+  for(const name of ['selected-vista.png','archive-vista.png',...['cv-in','cv-out','card-in','card-out'].map(finalMotionFile)]){
+   required.push(`final/winter-${key}-${name}`);
+  }
+ }
+}
 const assets=await Promise.all(required.map(async file=>({file,bytes:(await stat(new URL('./assets/'+file,out))).size})));
 function cvEntry(source){
  const changes=[
   ["import('./room-engine.js')","import('./cv-focus/engine.js')"],
-  ["time:'auto',period:getLocalPeriod()","time:'noon',period:'noon'"],
+  ["time:'auto',period:getLocalPeriod()",current?"time:document.body.dataset.startPeriod||'auto',period:document.body.dataset.startPeriod||getLocalPeriod()":"time:'noon',period:'noon'"],
   ['同一套 Blender 光影 + 平滑放大','Blender 成片 + 预渲染相机路径'],
-  ["onReady(){state.ready=true;","onReady(){mountScreenWelcome($('#screen'));const computer=mountComputerPortfolio({screen:$('#screen'),projects,setSuspended:active=>state.engine?.setSuspended(active||panel.open),returnToDesk:backToRoom,captureRoom:()=>({time:state.time,period:state.period,lastDaytime,archived:stage.dataset.disk==='archive'}),restoreRoom:async room=>{state.time=room.time;lastDaytime=room.lastDaytime;await updateTime(room.period);await state.engine?.restoreDisk?.(room.archived);}});window.addEventListener('desk:ready',computer.restore,{once:true});state.ready=true;"],
+  ["onReady(){state.ready=true;","onReady(){mountScreenWelcome($('#screen'));const computer=mountComputerPortfolio({screen:$('#screen'),projects,setSuspended:active=>state.engine?.setSuspended(active||panel.open),returnToDesk:backToRoom,captureRoom:()=>({time:state.time,period:state.period,lastDaytime,archived:stage.dataset.disk==='archive'}),restoreRoom:async room=>{state.time=room.time;lastDaytime=room.lastDaytime;await updateTime(room.time==='auto'?undefined:room.period);await state.engine?.restoreDisk?.(room.archived);}});window.addEventListener('desk:ready',computer.restore,{once:true});state.ready=true;"],
   ["  if(state.reading!=='resume'||panel.open)return;\n  const f=","  if(state.reading!=='resume'||panel.open)return;\n  if(state.engine?.scrollReading?.(pixels))return;\n  const f="],
   ['  event.preventDefault();scrollResume(event.deltaY*','  if(state.engine?.handleReadingWheel?.(event))return;\n  event.preventDefault();scrollResume(event.deltaY*']
  ];
@@ -160,7 +167,11 @@ html=html.replace(/<img\b[^>]*data-lighting="(?:morning|evening|night-on|night-o
 if(current)html=html.replace('<button class="hotspot work-hotspot"', '<button class="hotspot floppy-hotspot" data-action="disk" aria-label="插入 Archived Works 软盘"></button><button class="hotspot work-hotspot"');
 html=html.replace('aria-label="电脑：浏览设计作品"','aria-label="电脑外壳：拉近查看"');
 if(current)html=html.replace('</main>', '<aside id="object-description" class="object-description" aria-live="polite" hidden><p class="object-description-meta"></p><h2></h2><p class="object-description-copy"></p></aside></main>').replace('<body>',`<body data-scene-version="current" data-final-stills="${finalStills.join(' ')}" data-final-motion="${finalMotion.join(' ')}" data-sticker-detail="${stickerDetail.join(' ')}" data-wall-photo-detail="${wallPhotoDetail.join(' ')}" data-paper-detail="${paperDetail.join(' ')}">`).replace('id="desk-clock"','id="desk-clock" hidden');
-if(current){
+if(publishedAssets){
+ html=html.replace('<body ',`<body data-vista-periods="${periods.join(' ')}" `)
+  .replace('<link rel="preload" as="image" href="./assets/noon.jpg">','<!-- local-time preload -->')
+  .replace('<img src="./assets/noon.jpg" id="noon-image" data-lighting="noon"','<img id="noon-image"');
+}else if(current){
  const initialStill=paperDetail.includes('noon')?'./assets/final/noon/selected-paper.webp':
   finalStills.includes('noon')?'./assets/final/noon/selected.jpg':'./assets/noon-vista.jpg';
  html=html.replaceAll('./assets/noon.jpg',initialStill);

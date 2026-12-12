@@ -49,9 +49,9 @@ replace(
   'content="Hanxiong Zhang — interaction designer specializing in physical UX, haptics, and human-technology interaction. An interactive desk portfolio.">\n  <link rel="icon" type="image/svg+xml" href="/logo.svg">',
 );
 replace(
-  '<link rel="preload" as="image" href="./assets/final/noon/selected-paper.webp">',
+  '<!-- local-time preload -->',
   [
-    '<link rel="preload" as="image" href="./assets/final/noon/selected-paper.webp" fetchpriority="high">',
+    '<!-- local-time preload -->',
     `  <link rel="modulepreload" href="${app}">`,
     ...chunks.map((name) => `  <link rel="modulepreload" href="/current-desk/chunks/${name}">`),
     ...["scene.json", "desk-room.glb", "camera-path.json", "card-camera-path.json"].map(
@@ -67,7 +67,18 @@ replace(
     '(()=>{let done=0;const go=()=>{if(done)return;done=1;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZDYLBLE4LF";document.head.append(s)};' +
     'addEventListener("desk:ready",()=>(self.requestIdleCallback||setTimeout)(go,{timeout:5000}),{once:true});addEventListener("load",()=>setTimeout(go,10000),{once:true})})();</script>',
 );
-fs.writeFileSync(path.join(desk, "index.html"), html);
+const marker = "<!-- local-time preload -->";
+const preload = (key) => `<link rel="preload" as="image" href="./assets/final/winter-${key}-selected-vista.png" fetchpriority="high">`;
+for (const period of ["morning", "noon", "evening", "night"]) {
+  const key = period === "night" ? "night-on" : period;
+  const page = html.replace(marker, preload(key) + '\n  <meta name="robots" content="noindex">')
+    .replace("<body ", `<body data-start-period="${period}" `)
+    .replace('<img id="noon-image"', `<img id="noon-image" src="./assets/final/winter-${key}-selected-vista.png" data-lighting="${key}"`);
+  fs.writeFileSync(path.join(desk, period + ".html"), page);
+}
+const { getLocalPeriod, lightingKey } = await import("../experiments/desk-room-validation/lighting-presets.js");
+const earlyImage = `<script>(()=>{const key=(${lightingKey})((${getLocalPeriod})(),true);const link=document.createElement("link");link.rel="preload";link.as="image";link.fetchPriority="high";link.href="./assets/final/winter-"+key+"-selected-vista.png";document.head.append(link)})();</script>`;
+fs.writeFileSync(path.join(desk, "index.html"), html.replace(marker, earlyImage));
 
 // Project pages as the desk's project window loads them, and their bridge script.
 fs.rmSync(path.join(repo, "public/portfolio"), { recursive: true, force: true });

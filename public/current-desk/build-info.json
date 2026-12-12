@@ -1,5 +1,5 @@
 {
-  "version": "91247b427ea8",
+  "version": "0f1e088c0882",
   "localOnly": true,
   "method": "One Cycles scene and camera path; original materials, light and animated focus; low-sample motion blur interiors, sharp still endpoints",
   "assets": [
@@ -25,15 +25,15 @@
     },
     {
       "file": "resume-links.json",
-      "bytes": 724
+      "bytes": 693
     },
     {
       "file": "scene.json",
-      "bytes": 9977
+      "bytes": 9502
     },
     {
       "file": "card-camera-path.json",
-      "bytes": 42076
+      "bytes": 40228
     },
     {
       "file": "card-reading.png",
@@ -558,6 +558,102 @@
     {
       "file": "final/night-on/swap-selected-60fps.mp4",
       "bytes": 188683
+    },
+    {
+      "file": "final/winter-morning-selected-vista.png",
+      "bytes": 847497
+    },
+    {
+      "file": "final/winter-morning-archive-vista.png",
+      "bytes": 845624
+    },
+    {
+      "file": "final/winter-morning-cv-in-60fps.mp4",
+      "bytes": 2176653
+    },
+    {
+      "file": "final/winter-morning-cv-out-60fps.mp4",
+      "bytes": 1434073
+    },
+    {
+      "file": "final/winter-morning-card-in-60fps.mp4",
+      "bytes": 1370657
+    },
+    {
+      "file": "final/winter-morning-card-out-60fps.mp4",
+      "bytes": 1410431
+    },
+    {
+      "file": "final/winter-noon-selected-vista.png",
+      "bytes": 697667
+    },
+    {
+      "file": "final/winter-noon-archive-vista.png",
+      "bytes": 696467
+    },
+    {
+      "file": "final/winter-noon-cv-in-60fps.mp4",
+      "bytes": 1743058
+    },
+    {
+      "file": "final/winter-noon-cv-out-60fps.mp4",
+      "bytes": 1190255
+    },
+    {
+      "file": "final/winter-noon-card-in-60fps.mp4",
+      "bytes": 1122698
+    },
+    {
+      "file": "final/winter-noon-card-out-60fps.mp4",
+      "bytes": 1172034
+    },
+    {
+      "file": "final/winter-evening-selected-vista.png",
+      "bytes": 804988
+    },
+    {
+      "file": "final/winter-evening-archive-vista.png",
+      "bytes": 801180
+    },
+    {
+      "file": "final/winter-evening-cv-in-60fps.mp4",
+      "bytes": 2169756
+    },
+    {
+      "file": "final/winter-evening-cv-out-60fps.mp4",
+      "bytes": 1443595
+    },
+    {
+      "file": "final/winter-evening-card-in-60fps.mp4",
+      "bytes": 1355435
+    },
+    {
+      "file": "final/winter-evening-card-out-60fps.mp4",
+      "bytes": 1387904
+    },
+    {
+      "file": "final/winter-night-on-selected-vista.png",
+      "bytes": 779512
+    },
+    {
+      "file": "final/winter-night-on-archive-vista.png",
+      "bytes": 776520
+    },
+    {
+      "file": "final/winter-night-on-cv-in-60fps.mp4",
+      "bytes": 2267167
+    },
+    {
+      "file": "final/winter-night-on-cv-out-60fps.mp4",
+      "bytes": 1516334
+    },
+    {
+      "file": "final/winter-night-on-card-in-60fps.mp4",
+      "bytes": 1340739
+    },
+    {
+      "file": "final/winter-night-on-card-out-60fps.mp4",
+      "bytes": 1353618
     }
   ],
   "finalRender": {

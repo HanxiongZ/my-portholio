@@ -6,17 +6,23 @@
   <meta name="description" content="Hanxiong Zhang — interaction designer specializing in physical UX, haptics, and human-technology interaction. An interactive desk portfolio.">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <title>Hanxiong Zhang – Portfolio</title>
-  <link rel="preload" as="image" href="./assets/final/noon/selected-paper.webp" fetchpriority="high">
-  <link rel="modulepreload" href="/current-desk/app.js?v=91247b427ea8">
-  <link rel="modulepreload" href="/current-desk/chunks/chunk-K7IGSR32.js">
-  <link rel="modulepreload" href="/current-desk/chunks/engine-AJ3FG2L3.js">
+  <script>(()=>{const key=(function lightingKey(period,lamp){return period==='night'?(lamp?'night-on':'night-off'):period;})((function getLocalPeriod(date=new Date()){
+  const hour=date.getHours();
+  if(hour>=6&&hour<11)return 'morning';
+  if(hour>=11&&hour<16)return 'noon';
+  if(hour>=16&&hour<19)return 'evening';
+  return 'night';
+})(),true);const link=document.createElement("link");link.rel="preload";link.as="image";link.fetchPriority="high";link.href="./assets/final/winter-"+key+"-selected-vista.png";document.head.append(link)})();</script>
+  <link rel="modulepreload" href="/current-desk/app.js?v=0f1e088c0882">
+  <link rel="modulepreload" href="/current-desk/chunks/chunk-4KHAHDZM.js">
+  <link rel="modulepreload" href="/current-desk/chunks/engine-SJY436KF.js">
   <link rel="preload" as="fetch" href="./assets/scene.json" crossorigin>
   <link rel="preload" as="fetch" href="./assets/desk-room.glb" crossorigin>
   <link rel="preload" as="fetch" href="./assets/camera-path.json" crossorigin>
   <link rel="preload" as="fetch" href="./assets/card-camera-path.json" crossorigin>
   <link rel="stylesheet" href="/current-desk/base.css">
-<link rel="stylesheet" href="/current-desk/style.css?v=91247b427ea8"></head>
-<body data-scene-version="current" data-final-stills="morning noon evening night-on" data-final-motion="morning noon evening night-on" data-sticker-detail="morning noon evening night-on" data-wall-photo-detail="morning noon evening night-on" data-paper-detail="morning noon evening night-on">
+<link rel="stylesheet" href="/current-desk/style.css?v=0f1e088c0882"></head>
+<body data-vista-periods="morning noon evening night-on" data-scene-version="current" data-final-stills="morning noon evening night-on" data-final-motion="morning noon evening night-on" data-sticker-detail="morning noon evening night-on" data-wall-photo-detail="morning noon evening night-on" data-paper-detail="morning noon evening night-on">
   <header class="site-header" data-debug-only>
     <div class="controls" aria-label="Scene controls">
       <div class="segmented" aria-label="Time of day"><button data-time="morning" aria-pressed="false">早晨</button><button data-time="noon" aria-pressed="false">正午</button><button data-time="evening" aria-pressed="false">傍晚</button><button data-time="night" aria-pressed="false">夜晚</button><button data-time="auto" aria-label="跟随当地时间" aria-pressed="true" title="按浏览器当地时段自动选择光线">随时间</button></div>
@@ -26,7 +32,7 @@
   <main class="viewport" aria-label="Hanxiong’s interactive desk">
     <div class="scene-fit" id="scene-fit">
       <div class="stage" id="stage">
-        <div class="scene-images" aria-hidden="true"><img src="./assets/final/noon/selected-paper.webp" id="noon-image" data-lighting="noon" alt="" fetchpriority="high"></div>
+        <div class="scene-images" aria-hidden="true"><img id="noon-image" alt="" fetchpriority="high"></div>
         <canvas id="room-canvas" aria-hidden="true"></canvas>
         <button class="hotspot floppy-hotspot" data-action="disk" aria-label="插入 Archived Works 软盘"></button><button class="hotspot work-hotspot" data-action="work" aria-label="电脑外壳：拉近查看"><span class="hotspot-caption">Selected work <b>↗</b></span></button>
         <div class="screen" id="screen">
@@ -74,7 +80,7 @@
   <dialog id="panel" class="panel" aria-labelledby="panel-title"><div class="panel-sheet"><button class="close-panel" aria-label="关闭">×</button><div id="panel-content"></div></div></dialog>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">请启用 JavaScript 以探索这个空间。<a href="./assets/Hanx_CV_2026.pdf">查看简历</a></div></noscript>
-  <script type="module" src="/current-desk/app.js?v=91247b427ea8"></script>
+  <script type="module" src="/current-desk/app.js?v=0f1e088c0882"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ZDYLBLE4LF");(()=>{let done=0;const go=()=>{if(done)return;done=1;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-ZDYLBLE4LF";document.head.append(s)};addEventListener("desk:ready",()=>(self.requestIdleCallback||setTimeout)(go,{timeout:5000}),{once:true});addEventListener("load",()=>setTimeout(go,10000),{once:true})})();</script>
 </body>
 </html>
